@@ -41,8 +41,9 @@
 .sumVal { font-family: var(--font-mono); font-weight: var(--fw-strong); font-size: var(--fs-body); text-align: right; }
 .gross { color: var(--c-lunas); }
 .expense { color: var(--c-belum); }
-.net { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-h); margin-top: var(--sp-2); padding: var(--sp-h); border-radius: var(--r-md); background: color-mix(in srgb, var(--c-lunas) 10%, transparent); border: 1px solid color-mix(in srgb, var(--c-lunas) 28%, transparent); }
-.netNeg { background: color-mix(in srgb, var(--c-belum) 10%, transparent); border-color: color-mix(in srgb, var(--c-belum) 28%, transparent); }
+/* v11.11.2: Pendapatan Bersih = BARIS DATAR di kartu yang sama (tanpa kotak/bingkai/radius/padding tambahan di dalam
+   kartu berpadding). Pemisah di atasnya = garis bawah baris Total Pengeluaran; warna hijau (merah bila negatif). */
+.net { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-h); min-height: 48px; }
 .netLbl { font-size: var(--fs-caption); font-weight: var(--fw-title); letter-spacing: .04em; color: var(--c-lunas); }
 .netNeg .netLbl, .netNeg .netVal { color: var(--c-belum); }
 .netVal { font-family: var(--font-mono); font-weight: var(--fw-title); font-size: var(--fs-heading); color: var(--c-lunas); }

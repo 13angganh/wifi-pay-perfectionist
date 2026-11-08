@@ -126,7 +126,7 @@ export default function SettingsPinSection() {
             <b>{t('settings.pin')}</b>
             <div className={s.cap}>{on ? t('settings.pin.descActive') : t('settings.pin.descInactive')}</div>
           </div>
-          <Badge variant={on ? 'lunas' : 'neutral'}>{on ? t('settings.pinStatus.active') : t('settings.pinStatus.inactive')}</Badge>
+          <Badge variant={on ? 'lunas' : 'off'}>{on ? t('settings.pinStatus.active') : t('settings.pinStatus.inactive')}</Badge>
         </div>
         {!on ? (
           <Button variant="primary" block onClick={startEnable}><ShieldCheck aria-hidden="true" /> {t('settings.pinEnable')}</Button>

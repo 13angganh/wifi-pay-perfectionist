@@ -149,7 +149,7 @@ export default function SettingsZoneSection() {
                   <b className={s.mono}>
                     {z}{' '}
                     {isCustom && <Badge variant="zone" size="xs">{t('zona.custom')}</Badge>}{' '}
-                    {isHidden && <Badge variant="neutral" size="xs">{t('settings.zona.hidden')}</Badge>}
+                    {isHidden && <Badge variant="off" size="xs">{t('settings.zona.hidden')}</Badge>}
                   </b>
                   <small>{memCountOf(z)} {t('common.members')}</small>
                 </div>

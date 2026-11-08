@@ -12,6 +12,7 @@ const badgeVariants = cva('wp-badge', {
       lunas:   'wp-badge--lunas',
       belum:   'wp-badge--belum',
       free:    'wp-badge--free',
+      off:     'wp-badge--off',   // v11.11.2: status nonaktif/belum diatur — chip abu bernada yang terbaca di tiga tema
       zone:    'wp-badge--zone',
       neutral: '',
       warning: 'wp-badge--warn',

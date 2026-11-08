@@ -1,6 +1,17 @@
-# WiFi Pay Next — Update v11.11.1
+# WiFi Pay Next — Update v11.11.2
 
 > Redesain UI/UX menyeluruh (tahap T6–T11): tampilan baru dengan 3 tema (Terang/Gelap/Emas), Mode Navigasi (Bottom/Sidebar), Posisi Toast, Pusat Notifikasi, dan layar Log, Operasional, Pengaturan versi baru. **Logika bisnis zip v11.7.1 dipertahankan**; perubahan logika hanya yang disetujui user (Register Tambahan A1–A3 dan A27–A29, serta perbaikan zona kustom). Rincian lengkap per tahap: `docs/REDESAIN-MANIFEST.md`.
+
+## v11.11.2 — Lencana Pengaturan konsisten, Pendapatan Bersih datar, audit bersih
+
+Perbaikan konsistensi tampilan dari pemakaian v11.11.1 (2026-11-06). Logika, data, dan struktur Firebase tidak berubah.
+
+- **Lencana di daftar Pengaturan** kini semuanya chip bernada: **hijau** = aktif / nilai yang sedang dipakai, **abu** (varian baru `Badge variant="off"`) = nonaktif / belum diatur. Dulu jumlah zona, Ukuran Teks, Mode Navigasi, dan Posisi Notifikasi Singkat memakai lencana netral (di tema Terang nyaris putih di atas putih), Tema dan Bahasa selalu hijau, dan abu nonaktif berkontras ±2:1. Kini PIN, Sidik Jari, Tanggal Bayar Otomatis, dan Nama = hijau bila aktif/terisi dan abu bila tidak; semua nilai lain hijau. Berlaku juga di sub-halaman PIN dan Sidik Jari serta lencana "Disembunyikan" di Manajemen Zona. Teks chip abu berkontras ≥ 4.5:1 di tiga tema (diuji dari token `styles/tokens.css`).
+- **Modal Akun:** lencana Email dan Google yang tertaut sama-sama hijau (dulu Email netral dan Google merah). **Riwayat:** lencana status Nonaktif/Belum terdaftar memakai chip abu yang sama.
+- **Operasional → PENDAPATAN BERSIH** menjadi baris datar di kartu yang sama (tanpa kotak, bingkai, radius, atau padding tambahan di dalam kartu berpadding); tetap hijau, merah bila negatif.
+- **`npm audit` = 0 temuan** (dulu 8 tingkat sedang): `overrides` untuk `minimatch` (≥ 11.0.1) menutup celah GHSA-g3hv-75wg-m249 di rantai perkakas ESLint (`eslint-config-next` → `typescript-eslint`); tidak ada dampak ke app yang berjalan di produksi. ESLint, `tsc`, dan tes tetap bersih.
+- Versi `APP_VERSION` dan `package.json` = 11.11.2.
+- **Test:** 1269 → 1281 test (79 → 81 file); dipasang ulang dari nol dengan `npm ci` lalu diverifikasi; tsc dan `eslint .` bersih; build produksi lolos.
 
 ## v11.11.1 — Pengaman data, dua bahasa konsisten, build npm + lockfile
 
@@ -1486,7 +1497,7 @@ v11.2 Next — Patch Perbaikan (Apr 2026)
 
 ---
 
-*WiFi Pay Next v11.11.1 · [@13angganh](https://github.com/13angganh)*
+*WiFi Pay Next v11.11.2 · [@13angganh](https://github.com/13angganh)*
 
 ---
 

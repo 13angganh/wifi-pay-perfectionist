@@ -54,7 +54,7 @@ export default function SettingsView() {
   const toggle = (id: GroupId) => setOpen(o => ({ ...o, [id]: !o[id] }));
   const on = (v: boolean | undefined) => !!v;
   const activeBadge = (v: boolean | undefined) => (on(v) ? t('common.active') : t('common.inactive'));
-  const activeColor = (v: boolean | undefined) => (on(v) ? 'var(--c-lunas)' : 'var(--txt4)');
+  const statusTone = (v: boolean | undefined): 'on' | 'off' => (on(v) ? 'on' : 'off');
 
   const titles: Record<SettingsPageKey, string> = {
     name: t('settings.nameSectionTitle'), email: t('settings.emailSectionTitle'), tenant: t('settings.tenant.sectionTitle'),
@@ -78,7 +78,7 @@ export default function SettingsView() {
   }
 
   const themeLabel = theme === 'light' ? t('settings.theme.light') : theme === 'gold' ? t('settings.theme.gold') : t('settings.theme.dark');
-  const row = (key: SettingsPageKey, icon: AnyIcon, tone: TileTone, extra?: { badge?: string | number; badgeColor?: string; description?: string; title?: string }) => (
+  const row = (key: SettingsPageKey, icon: AnyIcon, tone: TileTone, extra?: { badge?: string | number; badgeTone?: 'on' | 'off'; description?: string; title?: string }) => (
     <SettingsRow key={key} icon={icon} tone={tone} title={titles[key]} onOpen={() => setPage(key)} {...extra} />
   );
   const group = (id: GroupId, title: string, icon: AnyIcon, tone: TileTone, count: number | undefined, body: ReactNode) => (
@@ -93,15 +93,15 @@ export default function SettingsView() {
       <div className={s.groups}>
         {group('account', t('settings.group.account'), UserCircle, 'blue', 3,
           <RowGroup>
-            {row('name', IdentificationBadge, 'purple', { badge: userName || t('nameSection.notSet'), badgeColor: userName ? 'var(--c-lunas)' : 'var(--txt4)', description: t('settings.nameRowDesc') })}
+            {row('name', IdentificationBadge, 'purple', { badge: userName || t('nameSection.notSet'), badgeTone: userName ? 'on' : 'off', description: t('settings.nameRowDesc') })}
             {row('email', Envelope, 'blue', { title: t('settings.group.accountMine'), description: titles.email })}
             {row('tenant', UserPlus, 'teal', { title: t('settings.group.accountTenant'), description: titles.tenant })}
           </RowGroup>)}
 
         {group('security', t('settings.group.security'), ShieldCheck, 'lunas', 2,
           <RowGroup>
-            {row('pin', LockKey, 'orange', { badge: activeBadge(settings.pinEnabled), badgeColor: activeColor(settings.pinEnabled) })}
-            {row('bio', Fingerprint, 'purple', { badge: activeBadge(settings.biometricEnabled), badgeColor: activeColor(settings.biometricEnabled) })}
+            {row('pin', LockKey, 'orange', { badge: activeBadge(settings.pinEnabled), badgeTone: statusTone(settings.pinEnabled) })}
+            {row('bio', Fingerprint, 'purple', { badge: activeBadge(settings.biometricEnabled), badgeTone: statusTone(settings.biometricEnabled) })}
           </RowGroup>)}
 
         {group('management', t('settings.group.management'), SquaresFour, 'purple', 4,
@@ -111,7 +111,7 @@ export default function SettingsView() {
             {row('quick', Lightning, 'orange')}
             {row('autodate', CalendarCheck, 'lunas', {
               badge: settings.autoDate ? t('settings.autoDateBadgeAuto') : t('settings.autoDateBadgeManual'),
-              badgeColor: activeColor(settings.autoDate),
+              badgeTone: statusTone(settings.autoDate),
             })}
           </RowGroup>)}
 
@@ -120,11 +120,11 @@ export default function SettingsView() {
 
         {group('appearance', t('settings.group.appearance'), Palette, 'orange', 5,
           <RowGroup>
-            <SettingsRow icon={Sun} tone="orange" title={titles.theme} description={t('settings.themeDesc')} badge={themeLabel} badgeColor="var(--c-lunas)" onOpen={() => setPage('theme')} />
+            <SettingsRow icon={Sun} tone="orange" title={titles.theme} description={t('settings.themeDesc')} badge={themeLabel} onOpen={() => setPage('theme')} />
             {row('textsize', TextAa, 'teal', { badge: textSize === 'large' ? t('display.textLarge') : t('display.textNormal'), description: t('settings.textSizeDesc') })}
             {row('nav', DeviceMobile, 'blue', { badge: navMode === 'sidebar' ? t('display.navSidebar') : t('display.navBottom'), description: t('settings.navModeDesc') })}
             {row('toast', AlignTopSimple, 'purple', { badge: toastPosition === 'bottom' ? t('display.toastBottom') : t('display.toastTop'), description: t('settings.toastPosDesc') })}
-            <SettingsRow icon={Translate} tone="teal" title={titles.lang} description={t('settings.languageDesc')} badge={settings.language === 'en' ? t('settings.languageBadgeEn') : t('settings.languageBadgeId')} badgeColor="var(--c-lunas)" onOpen={() => setPage('lang')} />
+            <SettingsRow icon={Translate} tone="teal" title={titles.lang} description={t('settings.languageDesc')} badge={settings.language === 'en' ? t('settings.languageBadgeEn') : t('settings.languageBadgeId')} onOpen={() => setPage('lang')} />
           </RowGroup>)}
 
         {group('info', t('settings.appInfo'), Info, 'slate', undefined, <SettingsAppSection section="info" />)}

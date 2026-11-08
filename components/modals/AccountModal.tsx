@@ -69,8 +69,8 @@ export default function AccountModal({ open, onClose }: Props) {
           </div>
           <span className="wp-t-cap" style={{ display: 'block' }}>{userEmail}</span>
           <div style={{ display: 'flex', gap: 'var(--sp-2)', marginTop: 'var(--sp-2)', flexWrap: 'wrap' }}>
-            {isEmailLinked && <Badge variant="neutral" size="xs">{t('account.badgeEmail')}</Badge>}
-            {isGoogleLinked && <Badge variant="belum" size="xs">{t('account.badgeGoogle')}</Badge>}
+            {isEmailLinked && <Badge variant="lunas" size="xs">{t('account.badgeEmail')}</Badge>}
+            {isGoogleLinked && <Badge variant="lunas" size="xs">{t('account.badgeGoogle')}</Badge>}
           </div>
         </div>
 

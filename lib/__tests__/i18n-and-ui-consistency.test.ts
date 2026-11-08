@@ -237,13 +237,15 @@ describe('Label versi APP_VERSION_FULL — Sidebar vs Header harus pakai fontSiz
 
 // ── Badge status di Settings — semua harus konsisten hijau saat "aktif" ────
 
-describe('Settings badge — semua badge status harus hijau (var(--c-lunas)) saat aktif', () => {
-  it('Tema Tampilan dan Bahasa diberi badgeColor hijau (permintaan eksplisit user v11.5.1)', () => {
+describe('Settings badge — semua badge di daftar Pengaturan konsisten: hijau (aktif / nilai dipakai) atau abu (nonaktif)', () => {
+  it('Tema Tampilan dan Bahasa tetap hijau (permintaan eksplisit user v11.5.1) — kini lewat badgeTone bawaan "on"', () => {
     const ROOT = path.resolve(__dirname, '../..');
     const content = fs.readFileSync(path.join(ROOT, 'components/features/settings/SettingsView.tsx'), 'utf8');
-    // Hitung badgeColor="var(--c-lunas)" literal (untuk Tema & Bahasa yang bukan boolean toggle)
-    const literalGreenBadges = (content.match(/badgeColor="var\(--c-lunas\)"/g) || []).length;
-    expect(literalGreenBadges).toBeGreaterThanOrEqual(2); // Tema Tampilan + Bahasa
+    const themeRow = content.split('\n').find(l => l.includes('title={titles.theme}')) || '';
+    const langRow  = content.split('\n').find(l => l.includes('title={titles.lang}')) || '';
+    expect(themeRow).not.toMatch(/badgeTone="off"/);
+    expect(langRow).not.toMatch(/badgeTone="off"/);
+    expect(content).not.toMatch(/badgeColor|activeColor/);   // v11.11.2: tidak ada lagi warna lencana mentah (var(--txt4) dkk)
   });
 });
 

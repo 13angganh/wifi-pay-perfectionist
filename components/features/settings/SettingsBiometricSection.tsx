@@ -85,7 +85,7 @@ export default function SettingsBiometricSection() {
       <div className={s.chd}>
         <IconTile icon={Fingerprint} tone={on ? 'lunas' : 'purple'} />
         <div><b>{t('biometric.title')}</b><div className={s.cap}>{t('biometric.subtitle')}</div></div>
-        <Badge variant={on ? 'lunas' : 'neutral'}>{on ? t('common.active') : t('common.inactive')}</Badge>
+        <Badge variant={on ? 'lunas' : 'off'}>{on ? t('common.active') : t('common.inactive')}</Badge>
       </div>
 
       {supported === null && (

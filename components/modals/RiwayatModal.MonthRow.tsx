@@ -27,7 +27,7 @@ export default function RiwayatMonthRow({ displayName, tgl, value, isFree, na, o
 
   let statusEl: React.ReactNode;
   if (na) {
-    statusEl = <Badge variant="neutral"><Prohibit size={12} aria-hidden="true" /> {t(`status.${na}`)}</Badge>;
+    statusEl = <Badge variant="off"><Prohibit size={12} aria-hidden="true" /> {t(`status.${na}`)}</Badge>;
   } else if (isFree) {
     statusEl = <Badge variant="free"><Gift size={12} weight="duotone" aria-hidden="true" /> {t('status.free')}</Badge>;
   } else if (value !== null && value > 0) {

@@ -1,6 +1,6 @@
 {
   "name": "wifi-pay-next",
-  "version": "11.11.1",
+  "version": "11.11.2",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -53,6 +53,7 @@
   },
   "overrides": {
     "dompurify": ">=3.4.17",
-    "@grpc/grpc-js": "^1.14.7"
+    "@grpc/grpc-js": "^1.14.7",
+    "minimatch": ">=11.0.1"
   }
 }

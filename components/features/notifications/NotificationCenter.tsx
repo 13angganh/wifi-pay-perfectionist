@@ -11,6 +11,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { BellSlash, CloudSlash, FloppyDisk, WifiSlash, Warning } from '@phosphor-icons/react';
 import { useAppStore } from '@/store/useAppStore';
 import { useT } from '@/hooks/useT';
+import { formatDateShort, type DateLang } from '@/lib/format';
 import HeaderNotifications from '@/components/layout/Header.Notifications';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -27,6 +28,7 @@ import n from './notifications.module.css';
 
 export default function NotificationCenter() {
   const t = useT();
+  const lang: DateLang = useAppStore(s => s.settings.language) === 'en' ? 'en' : 'id';
   const router = useRouter();
   const pathname = usePathname();
   const { appData, syncStatus, uid, setView } = useAppStore();
@@ -80,7 +82,7 @@ export default function NotificationCenter() {
     switch (item.kind) {
       case 'sync-err': return { icon: CloudSlash, tone: 'belum', title: t('notif.syncErr'), sub: t('notif.syncErrDesc') };
       case 'sync-offline': return { icon: WifiSlash, tone: 'warn', title: t('notif.offline'), sub: t('notif.offlineDesc') };
-      case 'backup': return { icon: FloppyDisk, tone: 'blue', title: t('notif.backup'), sub: item.ts ? `${t('notif.backupLast')} ${new Date(item.ts).toLocaleDateString()}` : t('notif.backupNever') };
+      case 'backup': return { icon: FloppyDisk, tone: 'blue', title: t('notif.backup'), sub: item.ts ? `${t('notif.backupLast')} ${formatDateShort(item.ts, lang)}` : t('notif.backupNever') };
       default: {
         const l = item.log!;
         const meta = getActivityMeta(l.action);
@@ -115,7 +117,7 @@ export default function NotificationCenter() {
                       <button type="button" className={`${n.item} ${un ? n.unread : ''}`} data-unread={un ? 'true' : 'false'} data-kind={item.kind} onClick={() => open(item, close)}>
                         <IconTile icon={d.icon} tone={d.tone} size="sm" />
                         <span className={n.tx}><b>{d.title}</b>{d.sub && <small>{d.sub}</small>}</span>
-                        {item.kind === 'log' && item.log && <span className={n.time}>{formatActivityTime(item.log.ts, new Date(now), labels)}</span>}
+                        {item.kind === 'log' && item.log && <span className={n.time}>{formatActivityTime(item.log.ts, new Date(now), labels, lang)}</span>}
                         {un && <i className={n.dot} aria-label={t('notif.unreadMark')} />}
                       </button>
                     </li>

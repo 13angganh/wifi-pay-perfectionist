@@ -28,6 +28,7 @@ import { useState } from 'react';
 import { Copy, Trash, UserCircle, UserPlus, UsersThree } from '@phosphor-icons/react';
 import { useAppStore } from '@/store/useAppStore';
 import { useT } from '@/hooks/useT';
+import { formatDateShort } from '@/lib/format';
 import { showToast } from '@/components/ui/Toast';
 import { showConfirm } from '@/components/ui/Confirm';
 import { createTenantAccount } from '@/hooks/useAuth';
@@ -221,7 +222,7 @@ export default function SettingsTenantSection() {
                   <b>{tenant.label || tenant.email}</b>
                   {tenant.label && <small>{tenant.email}</small>}
                   <small className={s.mono}>UID: {tenant.uid}</small>
-                  <small>{tenant.memberCount} {t('settings.tenant.membersUnit')} · {new Date(tenant.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</small>
+                  <small>{tenant.memberCount} {t('settings.tenant.membersUnit')} · {formatDateShort(tenant.createdAt, settings.language, { day: 'numeric', month: 'short', year: 'numeric' })}</small>
                 </div>
                 <IconButton icon={Trash} tone="danger" size="sm" label={t('settings.tenant.deleteButton')} onClick={() => handleDeleteTenant(tenant)} />
               </div>

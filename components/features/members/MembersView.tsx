@@ -21,6 +21,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useT } from '@/hooks/useT';
 import { tLog } from '@/lib/i18n';
 import { MONTHS, MONTHS_EN } from '@/lib/constants';
+import { dateLocale } from '@/lib/format';
 import { persistPayment } from '@/lib/db';
 import { selectiveRollback } from '@/lib/rollback';
 import { logger } from '@/lib/logger';
@@ -308,7 +309,7 @@ export default function MembersView() {
       {memberTab === 'deleted' ? (
         deletedList.length === 0
           ? <EmptyState icon={Trash} title={t('members.recycleBinEmpty')} description={t('members.recycleBinDesc')} size="md" />
-          : <DeletedMembers entries={deletedList} locale={lang === 'en' ? 'en-GB' : 'id-ID'} onRestore={restoreMember} onPurge={permanentDelete} />
+          : <DeletedMembers entries={deletedList} locale={dateLocale(lang)} onRestore={restoreMember} onPurge={permanentDelete} />
       ) : (
         <>
           <MembersToolbar

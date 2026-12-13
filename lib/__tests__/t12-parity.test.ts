@@ -83,18 +83,20 @@ describe.each(seeds)('S5 paritas T11 — seed %i', (seed) => {
       let totLunas = 0, totBelum = 0, totFree = 0, totMem = 0, lunasPrev = 0, belumPrev = 0;
       const [py, pm] = m === 0 ? [y - 1, 11] : [y, m - 1];
       for (const [z, names] of [['KRS', KRS], ['SLK', SLK]] as const) {
-        const lunas = names.filter(n => legacyLunas(d, z, n, y, m)).length;
+        // K1: Lunas = ada pembayaran dan BUKAN gratis (rumus lama legacyLunas menghitung gratis juga)
+        const lunas = names.filter(n => !legacyFree(d, z, n, y, m) && paid(d, z, n, y, m)).length;
         const free = names.filter(n => legacyFree(d, z, n, y, m)).length;
         const belum = names.filter(n => !legacyFree(d, z, n, y, m) && getPay(d, z, n, y, m) === null).length;
         const zs = r.zones.find(x => x.zone === z)!;
         expect({ members: zs.members, lunas: zs.lunas, belum: zs.belum, free: zs.free }).toEqual({ members: names.length, lunas, belum, free });
         totLunas += lunas; totBelum += belum; totFree += free; totMem += names.length;
-        lunasPrev += names.filter(n => legacyLunas(d, z, n, py, pm)).length;
+        lunasPrev += names.filter(n => !legacyFree(d, z, n, py, pm) && paid(d, z, n, py, pm)).length;
         belumPrev += names.filter(n => getPay(d, z, n, py, pm) === null && !legacyFree(d, z, n, py, pm)).length;
       }
       expect(r).toMatchObject({ totalLunas: totLunas, totalBelum: totBelum, totalFree: totFree, totalMembers: totMem, totalListed: totMem });
-      const pctNow = totMem ? Math.round((totLunas / totMem) * 100) : 0;
-      const pctPrev = totMem ? Math.round((lunasPrev / totMem) * 100) : 0;
+      // K1: rasio = Lunas / (Lunas + Belum); Gratis tidak masuk penyebut (rumus lama: / jumlah member)
+      const pctNow = totLunas + totBelum ? Math.round((totLunas / (totLunas + totBelum)) * 100) : 0;
+      const pctPrev = lunasPrev + belumPrev ? Math.round((lunasPrev / (lunasPrev + belumPrev)) * 100) : 0;
       expect(r.lunasPctNow).toBe(pctNow);
       expect(r.lunasPctDelta).toBe(pctNow - pctPrev);
       expect(r.tunggakanDelta).toEqual(calcPctDelta(totBelum, belumPrev));

@@ -334,7 +334,7 @@ select.wp-inp { appearance: none; -webkit-appearance: none; padding-right: 36px;
 .wp-pinl > :last-child { margin-bottom: auto; }
 
 /* ── Ukuran Teks Besar (Pengaturan > Tampilan > Ukuran Teks): token teks ±20%, target sentuh lebih besar (lansia) ── */
-html[data-text-size="large"] { --fs-display: 24px; --fs-heading: 19px; --fs-body: 17px; --fs-data: 17px; --fs-caption: 14px; --fs-label: 13px; --fs-micro: 12px; --bnav-h: 72px; }
+html[data-text-size="large"] { --fs-display: 24px; --fs-heading: 19px; --fs-body: 17px; --fs-data: 17px; --fs-caption: 14px; --fs-label: 13px; --fs-micro: 12px; --bnav-h: 72px; --fab-size: 64px; }
 html[data-text-size="large"] .wp-btn { height: 48px; }
 html[data-text-size="large"] .wp-btn--xs { height: 38px; }
 html[data-text-size="large"] .wp-btn--sm { height: 42px; }
@@ -369,12 +369,14 @@ html[data-text-size="large"] .wp-filterbtn--icon { width: 44px; height: 44px; }
 .wp-pbar > .wp-field { flex: 1 1 0; min-width: 0; }
 .wp-pbar > .wp-pbar__fix, .wp-pbar > button { flex: 0 0 auto; }
 /* ── FAB: aksi tambah di pojok kanan bawah ── */
-.wp-fab { position: fixed; right: var(--sp-3); bottom: calc(var(--bnav-h) + var(--sp-3) + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 56px; height: 56px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent); background-image: var(--grad-a, none); color: var(--on-accent, #fff); font-size: 26px; box-shadow: var(--shadow-md), var(--glow); cursor: pointer; transition: transform var(--t-fast) var(--ease); }
+.wp-fab { position: fixed; right: var(--sp-3); bottom: calc(var(--bnav-h) + var(--sp-3) + env(safe-area-inset-bottom, 0px)); z-index: 40; width: var(--fab-size); height: var(--fab-size); border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent); background-image: var(--grad-a, none); color: var(--on-accent, #fff); font-size: 26px; box-shadow: var(--shadow-md), var(--glow); cursor: pointer; transition: transform var(--t-fast) var(--ease); }
 .wp-fab:active { transform: scale(.93); }
 .wp-fab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .wp-app[data-nav="sidebar"] .wp-fab { bottom: var(--sp-4); }
-.wp-fab-space { height: 72px; flex-shrink: 0; }
-html[data-text-size="large"] .wp-fab { width: 64px; height: 64px; }
+.wp-fab-space { height: calc(var(--fab-size) + var(--sp-3)); flex-shrink: 0; }
+/* K5-1: mode sidebar ≥ 720px — #content tidak punya padding bawah dan FAB berjarak --sp-4 dari tepi layar, jadi ruang
+   di akhir daftar harus mencakup jarak itu juga; kalau tidak, baris terakhir (mis. kartu Pendapatan Bersih) tertutup FAB. */
+@media (min-width: 720px) { .wp-app[data-nav="sidebar"] .wp-fab-space { height: calc(var(--fab-size) + var(--sp-3) + var(--sp-4)); } }
 /* ── Tab zona Header: lebih ringkas + pudar di tepi kanan sebagai petunjuk bisa digeser ── */
 .zone-sw { scroll-snap-type: x proximity; }
 .zone-sw[data-more="true"] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent); }

@@ -35,6 +35,8 @@ export interface GrafikCtx {
   palette: ChartPalette;
   /** bulan kalender sekarang (0–11), dasar proyeksi */
   nowMonth: number;
+  /** tahun kalender sekarang (dasar proyeksi dan label tahun bulan depan; bukan tahun filter) */
+  nowYear: number;
 }
 
 /** Kartu angka. `delta` (persen) ditampilkan di samping label bila bukan 0/null (perilaku zip: GrafikPctBadge). */

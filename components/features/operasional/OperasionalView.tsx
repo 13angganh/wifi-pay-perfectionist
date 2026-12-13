@@ -3,7 +3,7 @@
 //
 // Logika zip yang DIPERTAHANKAN: edit langsung di baris (label + nominal), simpan saat blur, persist lewat
 // persistPayment + rollback SELEKTIF (selectiveRollback, v11.5.7) bila gagal + toast, hapus lewat Confirm,
-// tahun >= 2026, nominal dalam ribuan rupiah, log "[OPS] Update operasional".
+// nominal dalam ribuan rupiah, log "[OPS] Update operasional".
 // Yang BERUBAH (disetujui): Tambah Item = bottom sheet (bukan baris kosong yang langsung tersimpan), menu titik
 // tiga (Edit lewat sheet, Hapus lewat Confirm), simpan hanya bila nilai benar-benar berubah, toast hapus sukses
 // berwarna hijau, dan PERBAIKAN ZONA KUSTOM: ringkasan satu baris per zona aktif (operasional.logic.ts).
@@ -45,8 +45,6 @@ import {
   type OpsFormValue,
 } from './operasional.logic';
 import o from './operasional.module.css';
-
-const MIN_YEAR = 2026;
 
 type SheetState = { mode: 'add' } | { mode: 'edit'; index: number; initial: OpsFormValue };
 
@@ -106,7 +104,10 @@ export default function OperasionalView() {
   }
 
   async function onInlineBlur(index: number, field: 'label' | 'nominal', raw: string) {
-    if (!isItemChanged(items[index], field, raw)) return;
+    // K4: bandingkan dengan item di store TERKINI, bukan `items` dari render (basi bila dua blur datang sebelum
+    // render ulang) — blur ganda dengan nilai sama jadi tidak melakukan apa-apa; edit yang berbeda tetap tersimpan.
+    const stored = useAppStore.getState().appData.operasional?.[opsKey]?.items?.[index];
+    if (!isItemChanged(stored, field, raw)) return;
     const ok = await commit(cur => withUpdatedItem(cur, index, field, raw));
     if (!ok) showToast(t('common.saveFailed'), 'err');
   }
@@ -136,7 +137,7 @@ export default function OperasionalView() {
   const hasMembers = getAllActiveZones(settings).some(z => getMembersForZone(z, appData).length > 0);
   const loading = syncStatus === 'loading' && !hasMembers && items.length === 0;
   const failed = syncStatus === 'err' && !hasMembers && items.length === 0 && !appData.operasional;
-  const years = getYears().filter(y => y >= MIN_YEAR);
+  const years = getYears(); // K5-5: sumber yang sama dengan layar lain (2023–…); dulu disaring ≥ 2026
   const netNeg = summary.net < 0;
 
   return (

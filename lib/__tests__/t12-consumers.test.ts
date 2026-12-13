@@ -102,9 +102,9 @@ describe('Batch — member N/A dikecualikan', () => {
 describe('Dashboard — N/A bukan lunas, bukan belum, bukan penyebut', () => {
   const r = computeDashboard(makeData(), settings, Y, M);
   const krs = r.zones.find(z => z.zone === 'KRS')!;
-  it('ZoneStat memakai member yang TERHITUNG; gratis termasuk lunas', () => {
-    expect(krs).toMatchObject({ members: 4, lunas: 3, belum: 1, free: 1, lunasPct: 75 });
-    expect(r).toMatchObject({ totalMembers: 4, totalLunas: 3, totalBelum: 1, totalFree: 1, lunasPctNow: 75, totalListed: 6 });
+  it('ZoneStat memakai member yang TERHITUNG; gratis dipisah (bukan lunas); rasio = lunas / (lunas + belum)', () => {
+    expect(krs).toMatchObject({ members: 4, lunas: 2, belum: 1, free: 1, lunasPct: 67 });
+    expect(r).toMatchObject({ totalMembers: 4, totalLunas: 2, totalBelum: 1, totalFree: 1, lunasPctNow: 67, totalListed: 6 });
   });
   it('pendapatan tetap dari pembayaran yang tercatat (termasuk bulan nonaktif)', () => {
     expect(krs.total).toBe(100 + 90);

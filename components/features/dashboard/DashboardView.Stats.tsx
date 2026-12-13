@@ -15,6 +15,7 @@ import { DeltaPct, ProgressBar } from '@/components/ui/ProgressBar';
 import { useAppStore } from '@/store/useAppStore';
 import { zoneCssColor } from '@/lib/design-tokens';
 import { rp } from '@/lib/helpers';
+import { fillText } from '@/lib/i18n';
 import { useT } from '@/hooks/useT';
 import type { useDashboard } from '@/hooks/useDashboard';
 import s from './dashboard.module.css';
@@ -30,16 +31,22 @@ export function StatTiles({ d }: { d: VM }) {
     { icon: CreditCard, tone: 'free'  as const, v: d.totalFree,  l: t('status.free') },
   ];
   return (
-    <div className={clsx(s.grid3, s.rise)} style={rise(1)}>
-      {items.map(it => (
-        <Card key={it.tone} className={s.stat}>
-          <IconTile icon={it.icon} tone={it.tone} />
-          <div style={{ minWidth: 0 }}>
-            <div className={clsx('wp-num', s.statNum)}>{it.v}</div>
-            <div className="wp-t-cap">{it.l}</div>
-          </div>
-        </Card>
-      ))}
+    <div className={s.rise} style={rise(1)}>
+      <div className={s.grid3}>
+        {items.map(it => (
+          <Card key={it.tone} className={s.stat}>
+            <IconTile icon={it.icon} tone={it.tone} />
+            <div style={{ minWidth: 0 }}>
+              <div className={clsx('wp-num', s.statNum)}>{it.v}</div>
+              <div className="wp-t-cap">{it.l}</div>
+            </div>
+          </Card>
+        ))}
+      </div>
+      {/* K1: tiap pelanggan masuk tepat satu kelompok; Aktif = Lunas + Belum + Gratis */}
+      <div className="wp-t-micro" style={{ marginTop: 6 }}>
+        {fillText(t('dashboard.activeSummary'), { active: d.totalMembers, na: d.totalNA })}
+      </div>
     </div>
   );
 }
@@ -128,7 +135,7 @@ export function InsightCard({ d }: { d: VM }) {
       <div className="wp-t-label" style={{ marginBottom: 10 }}>{t('dashboard.insightTitle')}</div>
       <div className={s.mini}>
         <div>
-          <div className="wp-t-micro">{t('dashboard.insightTunggakan')}</div>
+          <div className="wp-t-micro">{t('dashboard.insightUnpaidMonth')}</div>
           <div className={s.miniV} style={{ color: d.totalBelum > 0 ? 'var(--c-belum)' : 'var(--c-lunas)' }}>
             {d.totalBelum} <span className="wp-t-cap">{t('common.members')}</span>
           </div>
@@ -144,6 +151,7 @@ export function InsightCard({ d }: { d: VM }) {
         <div>
           <div className="wp-t-micro">{t('dashboard.insightLunasRatio')}</div>
           <div className={s.miniV} style={{ color: 'var(--c-lunas)' }}>{d.lunasPctNow}%</div>
+          <div className="wp-t-micro">{t('dashboard.ratioHint')}</div>
           {d.lunasPctDelta === 0 ? (
             <span className="wp-pct wp-pct--n">{t('dashboard.insightSame')}</span>
           ) : (
@@ -174,7 +182,9 @@ export function ZoneCards({ d }: { d: VM }) {
             <div className={clsx('wp-num', s.zoneVal)} style={{ color }}>{rp(z.total)}</div>
             <ProgressBar value={z.lunasPct} label={`${z.zone} ${t('dashboard.zoneProgress')}`} color={color} />
             <div className="wp-t-micro" style={{ marginTop: 6 }}>
-              {z.lunas}/{z.members} {t('status.lunas')} ({z.lunasPct}%)
+              {z.lunas}/{z.billable} {t('status.lunas')}
+              {z.billable > 0 && ` (${z.lunasPct}%)`}
+              {z.free > 0 && ` · ${z.free} ${t('status.free')}`}
             </div>
           </Card>
         );

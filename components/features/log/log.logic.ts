@@ -6,6 +6,7 @@
 // ══════════════════════════════════════════
 import type { ActivityLog } from '@/types';
 import { textMatch } from '@/lib/member';
+import { formatDateShort, formatTimeShort, type DateLang } from '@/lib/format';
 
 export const LOG_LIMIT = 150;
 
@@ -70,7 +71,7 @@ export interface DayGroup { key: string; label: string; items: ActivityLog[] }
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 
 /** Kelompokkan per hari (urutan input dipertahankan): "Hari ini", "Kemarin", atau tanggal lokal. */
-export function groupByDay(logs: ActivityLog[], now: Date, labels: { today: string; yesterday: string }): DayGroup[] {
+export function groupByDay(logs: ActivityLog[], now: Date, labels: { today: string; yesterday: string }, lang: DateLang = 'id'): DayGroup[] {
   const groups: DayGroup[] = [];
   for (const l of logs) {
     const d = new Date(l.ts);
@@ -78,7 +79,7 @@ export function groupByDay(logs: ActivityLog[], now: Date, labels: { today: stri
     let g = groups[groups.length - 1];
     if (!g || g.key !== key) {
       const diff = Math.round((startOfDay(now) - startOfDay(d)) / 86_400_000);
-      g = { key, label: diff === 0 ? labels.today : diff === 1 ? labels.yesterday : d.toLocaleDateString(), items: [] };
+      g = { key, label: diff === 0 ? labels.today : diff === 1 ? labels.yesterday : formatDateShort(d, lang), items: [] };
       groups.push(g);
     }
     g.items.push(l);
@@ -86,13 +87,13 @@ export function groupByDay(logs: ActivityLog[], now: Date, labels: { today: stri
   return groups;
 }
 
-export function formatClock(ts: number): string {
-  return new Date(ts).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+/** K5: jam/tanggal mengikuti bahasa aplikasi (bukan bahasa browser). */
+export function formatClock(ts: number, lang: DateLang = 'id'): string {
+  return formatTimeShort(ts, lang);
 }
 
-export function formatFull(ts: number): string {
-  const d = new Date(ts);
-  return `${d.toLocaleDateString()} ${d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+export function formatFull(ts: number, lang: DateLang = 'id'): string {
+  return `${formatDateShort(ts, lang)} ${formatTimeShort(ts, lang, true)}`;
 }
 
 /** A29: bulan yang digrafikkan = bulan terpilih (tahun terpilih atau tahun berjalan); tanpa bulan = bulan entri terbaru. */

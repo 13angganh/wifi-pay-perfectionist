@@ -490,16 +490,69 @@ describe('Grafik — tab Pendapatan (A24)', () => {
     expect(screen.getByText(/BULANAN.*TIMUR|Bulanan.*TIMUR/i)).toBeInTheDocument();
   });
 
-  it('proyeksi = rata-rata 3 bulan terakhir terisi; batang ke-13 = proyeksi', () => {
+  it('proyeksi = rata-rata 3 bulan terakhir yang SUDAH SELESAI (bulan berjalan tidak ikut); batang ke-13 = proyeksi', () => {
     setup(grafikData());
-    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(Y, M, 15));
-    render(<GrafikView />);
-    const monthly = chartJson(chartsIn('chart-monthly')[0]);
-    // KRS Jul 100, Agu 150, Sep 150 → bulan Okt (9): 100+... rata-rata 3 terakhir terisi sampai Okt = (150+150+150)/3? hitung dari data nyata
-    const last3 = monthly.datasets[0].data.slice(0, 10).filter((v: number) => v > 0).slice(-3);
-    expect(monthly.datasets[0].data[12]).toBe(Math.round(last3.reduce((a: number, b: number) => a + b, 0) / 3));
-    expect(screen.getByTestId('card-projection')).toBeInTheDocument();
-    vi.useRealTimers();
+    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(Y, M, 15));   // 15 Okt 2026
+    try {
+      render(<GrafikView />);
+      const monthly = chartJson(chartsIn('chart-monthly')[0]);
+      // KRS selesai sampai Sep: Jul 100, Agu 100, Sep 150 → (100+100+150)/3 = 117; Okt (150, bulan berjalan) TIDAK ikut
+      expect(monthly.datasets[0].data[12]).toBe(117);
+      expect(within(screen.getByTestId('card-projection')).getByText(rp(117))).toBeInTheDocument();
+      expect(within(screen.getByTestId('card-projection')).getByText('Nov 2026')).toBeInTheDocument();
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('K3a: Desember → kartu proyeksi berlabel Jan TAHUN DEPAN (2027), nilai tanpa bulan berjalan (Des)', () => {
+    setup(grafikData({ payments: { ...grafikData().payments, [`KRS__A__${Y}__11`]: 400 } }));   // Des 2026 = bulan berjalan
+    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(Y, 11, 15));
+    try {
+      render(<GrafikView />);
+      const card = within(screen.getByTestId('card-projection'));
+      expect(card.getByText('Jan 2027')).toBeInTheDocument();
+      expect(card.queryByText('Jan 2026')).not.toBeInTheDocument();
+      expect(card.getByText(rp(133))).toBeInTheDocument();                      // selesai sampai Nov: Agu 100, Sep 150, Okt 150 → 133 (Des 400 = bulan berjalan, tidak ikut)
+      expect(chartJson(chartsIn('chart-monthly')[0]).datasets[0].data[12]).toBe(133);
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('K3b: Januari → proyeksi memakai bulan dari TAHUN LALU (bukan 0, kartu tetap tampil); Jan berjalan tidak ikut; tahun filter tidak berpengaruh', () => {
+    setup(grafikData({ payments: { ...grafikData().payments, [`KRS__A__${Y + 1}__0`]: 999 } }), { selYear: Y });
+    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(Y + 1, 0, 15));   // 15 Jan 2027
+    try {
+      render(<GrafikView />);
+      const card = within(screen.getByTestId('card-projection'));
+      expect(card.getByText('Feb 2027')).toBeInTheDocument();
+      expect(card.getByText(rp(133))).toBeInTheDocument();                      // 2026: Agu 100, Sep 150, Okt 150 → 133 (Jan 2027 = 999 tidak ikut)
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('K3c: proyeksi mengikuti zona yang dipilih (tahun lalu DAN tahun ini); satu zona ≠ gabungan', () => {
+    const p = (zone: string, y: number, m: number, v: number) => [`${zone}__${zone === 'KRS' ? 'A' : 'S'}__${y}__${m}`, v] as const;
+    const payments = Object.fromEntries([
+      p('KRS', 2026, 11, 100), p('KRS', 2027, 0, 200), p('KRS', 2027, 1, 300), p('KRS', 2027, 2, 9999),   // Mar 2027 = berjalan
+      p('SLK', 2026, 10, 40), p('SLK', 2026, 11, 50), p('SLK', 2027, 1, 60),
+    ]);
+    const base = { krsMembers: ['A'], slkMembers: ['S'], zoneMembers: {}, memberInfo: {}, freeMembers: {}, payments };
+    const projFor = (activeZone: string) => {
+      setup(base, { activeZone });
+      vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(2027, 2, 15));    // 15 Mar 2027
+      try {
+        const { unmount } = render(<GrafikView />);
+        const txt = within(screen.getByTestId('card-projection')).getByText(/^Rp/).textContent;
+        const bar = chartJson(chartsIn('chart-monthly')[0]).datasets[0].data[12];
+        unmount();
+        return { txt, bar };
+      } finally { vi.useRealTimers(); }
+    };
+    const krs = projFor('KRS'), slk = projFor('SLK'), tot = projFor('TOTAL');
+    expect(krs.bar).toBe(200);                       // KRS: Des 100, Jan 200, Feb 300
+    expect(slk.bar).toBe(50);                        // SLK: Nov 40, Des 50, Feb 60
+    expect(tot.bar).toBe(237);                       // gabungan: Des 150, Jan 200, Feb 360 → 236,67
+    expect(new Set([krs.txt, slk.txt, tot.txt]).size).toBe(3);   // kartu pun berbeda per zona
+    expect(krs.txt).toBe(rp(200));
+    expect(slk.txt).toBe(rp(50));
+    expect(tot.txt).toBe(rp(237));
   });
 
   it('dua periode: pilih periode mengubah total dan persen selisih', async () => {
@@ -558,7 +611,7 @@ describe('Grafik — tab Pembayaran dan Pelanggan (A25, A26)', () => {
     expect(chartJson(chartsIn('chart-composition')[0]).datasets[0].data).toEqual([2, 0, 0]);
   });
 
-  it('Pelanggan: pelanggan aktif = lunas + gratis per bulan; total pelanggan terdaftar zona', async () => {
+  it('Pelanggan: pelanggan aktif = lunas + belum + gratis per bulan (K1); total pelanggan terdaftar zona', async () => {
     setup(grafikData({ freeMembers: { KRS__B: { active: true, fromYear: Y, fromMonth: 9 } } }));
     render(<GrafikView />);
     const u = userEvent.setup();
@@ -566,6 +619,8 @@ describe('Grafik — tab Pembayaran dan Pelanggan (A25, A26)', () => {
     await u.selectOptions(screen.getByLabelText('Bulan'), '9');
     expect(screen.getByText(/Pelanggan Aktif · Okt 2026/)).toBeInTheDocument();
     expect(chartJson(chartsIn('chart-counts')[0]).datasets[0].data[9]).toBe(2);
+    // Jan: A bayar, B belum bayar (bukan gratis) → B tetap Aktif (K1). Rumus lama (lunas + gratis) memberi 1.
+    expect(chartJson(chartsIn('chart-counts')[0]).datasets[0].data[0]).toBe(2);
     expect(screen.getByText('Total pelanggan')).toBeInTheDocument();
     expect(screen.getByText('terdaftar')).toBeInTheDocument();
   });

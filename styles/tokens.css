@@ -54,6 +54,7 @@
      --header-h ke <html>. Header 2 baris ≈ 92px (CORE v3). */
   --header-h : 92px;
   --bnav-h   : 64px;
+  --fab-size : 56px;
   --banner-h : 0px;
 
   /* Tipografi — SATU skala final (T1) */

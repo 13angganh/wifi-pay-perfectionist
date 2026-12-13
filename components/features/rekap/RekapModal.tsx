@@ -44,6 +44,9 @@ export default function RekapModal({ inputDirty, modalClosing, onClose }: RekapM
 
   // T12 (F4): tanggal bayar pilihan pengguna (mode manual); kosong = hari ini. Direset tiap modal ditutup.
   const payDateRef = useRef('');
+  // K4: penjaga "sedang menyimpan" untuk jalur tulis granular (manual/hapus). Tanpa ini blur input + klik Simpan
+  // (force) atau Enter + Simpan menulis dua kali → dua entri log yang sama. Sama seperti MemberCard.
+  const isSavingRef = useRef(false);
   // T12 (D3/D5): konfirmasi "tetap catat" untuk bulan N/A — kunci periode sel supaya otomatis tertutup lagi di sel lain.
   const [naOkKey, setNaOkKey] = useState('');
 
@@ -105,36 +108,41 @@ export default function RekapModal({ inputDirty, modalClosing, onClose }: RekapM
     detail: string,
     payDate?: PayDatePatch,
   ): Promise<boolean> {
-    const current   = useAppStore.getState().appData;
-    const prevValue = current.payments[paymentKey] ?? null;
-    const prevDate  = payDate ? readPayDate(current, payDate) : undefined;
-    const newData = applyPayDatePatch({ ...current, payments: { ...current.payments } }, payDate);
-    if (paymentValue === null) delete newData.payments[paymentKey];
-    else newData.payments[paymentKey] = paymentValue;
-    setAppData(newData);
-    if (!uid) return true;
-    setSyncStatus('loading');
+    isSavingRef.current = true;   // dinyalakan sebelum await apa pun; pemanggil memeriksanya lebih dulu
     try {
-      await persistPaymentGranular(
-        uid, paymentKey, paymentValue, current.activityLog || [],
-        { action, detail }, userEmail || '',
-        () => ({
-          globalLocked: useAppStore.getState().globalLocked,
-          lockedEntries: useAppStore.getState().lockedEntries,
-        }),
-        payDate,
-      );
-      setSyncStatus('ok');
-      return true;
-    } catch (err) {
-      logger.error(`Gagal simpan ke Firebase (granular) — action: ${action}`, err);
-      setSyncStatus('err');
-      const latest = useAppStore.getState().appData;
-      const rolledBack = { ...latest, payments: { ...latest.payments } };
-      if (prevValue === null) delete rolledBack.payments[paymentKey];
-      else rolledBack.payments[paymentKey] = prevValue;
-      setAppData(payDate ? restorePayDate(rolledBack, payDate, prevDate) : rolledBack);
-      return false;
+      const current   = useAppStore.getState().appData;
+      const prevValue = current.payments[paymentKey] ?? null;
+      const prevDate  = payDate ? readPayDate(current, payDate) : undefined;
+      const newData = applyPayDatePatch({ ...current, payments: { ...current.payments } }, payDate);
+      if (paymentValue === null) delete newData.payments[paymentKey];
+      else newData.payments[paymentKey] = paymentValue;
+      setAppData(newData);
+      if (!uid) return true;
+      setSyncStatus('loading');
+      try {
+        await persistPaymentGranular(
+          uid, paymentKey, paymentValue, current.activityLog || [],
+          { action, detail }, userEmail || '',
+          () => ({
+            globalLocked: useAppStore.getState().globalLocked,
+            lockedEntries: useAppStore.getState().lockedEntries,
+          }),
+          payDate,
+        );
+        setSyncStatus('ok');
+        return true;
+      } catch (err) {
+        logger.error(`Gagal simpan ke Firebase (granular) — action: ${action}`, err);
+        setSyncStatus('err');
+        const latest = useAppStore.getState().appData;
+        const rolledBack = { ...latest, payments: { ...latest.payments } };
+        if (prevValue === null) delete rolledBack.payments[paymentKey];
+        else rolledBack.payments[paymentKey] = prevValue;
+        setAppData(payDate ? restorePayDate(rolledBack, payDate, prevDate) : rolledBack);
+        return false;
+      }
+    } finally {
+      isSavingRef.current = false;
     }
   }
 
@@ -171,10 +179,29 @@ export default function RekapModal({ inputDirty, modalClosing, onClose }: RekapM
   async function manualPay(val: string, force = false) {
     if (!force && !inputDirty.current) return;
     if (modalClosing.current) return;
+    // K4: sedang menyimpan → abaikan TANPA menutup modal (kalau penyimpanan pertama gagal, pesan gagal tetap terlihat)
+    if (isSavingRef.current) return;
     // eslint-disable-next-line react-hooks/immutability
     inputDirty.current = false;
     if (locked) { showToast(t('rekap.dateLocked'), 'err'); return; }
     const k = getKey(activeZone, name, selYear, month);
+    // K4: tanpa perubahan = tidak menulis, tidak mencatat log. Dibandingkan dengan store TERKINI dan STRICT terhadap
+    // null: 0 adalah nilai sah (akumulasi = lunas), jadi dilarang memakai pemeriksaan truthy/falsy. Tanggal bayar ikut
+    // dibandingkan HANYA di mode manual (pemilih tanggal tampil → tanggal berubah = perubahan nyata, tetap menulis).
+    // Di mode otomatis tanggal tidak bisa dipilih pengguna, jadi tidak ikut dibandingkan: tanggal bayar lama tidak
+    // ditimpa "hari ini". Enter/Simpan (force) menutup modal; blur biasa tidak (agar klik chip tidak hilang).
+    const latestData = useAppStore.getState().appData;
+    const storedAmt  = getPay(latestData, activeZone, name, selYear, month);
+    const amtNew     = val === '' ? null : +val;
+    if (amtNew === null ? storedAmt === null : (!isNaN(amtNew) && storedAmt !== null && storedAmt === amtNew)) {
+      const datePatch = (amtNew === null || settings?.autoDate)
+        ? undefined
+        : payDatePatch(activeZone, name, selYear, month, manualDate());
+      if (!datePatch || readPayDate(latestData, datePatch) === datePatch.date) {
+        if (force) close();
+        return;
+      }
+    }
     if (val === '') {
       const ok = await persistPaymentOnly(k, null, `[DEL] ${tLog('log.action.deletePay')} Rekap ${activeZone} - ${name}`, `${MONTH_NAMES[month]} ${selYear}`);
       if (ok) {
@@ -209,6 +236,7 @@ export default function RekapModal({ inputDirty, modalClosing, onClose }: RekapM
       `${t('rekap.deletePayment')} ${name}?`,
       t('membercard.deleteYes'),
       async () => {
+        if (isSavingRef.current) return;   // K4: penyimpanan lain masih berjalan
         const k = getKey(activeZone, name, selYear, month);
         const ok = await persistPaymentOnly(k, null, `[DEL] ${tLog('log.action.deletePay')} Rekap ${activeZone} - ${name}`, `${MONTH_NAMES[month]} ${selYear}`);
         if (ok) {

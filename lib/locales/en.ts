@@ -225,7 +225,7 @@ const en: Record<string, string> = {
   'log.filterName'        : 'Filter customer name...',
   'log.allYears'          : 'All Years',
   'log.allMonths'         : 'All Months',
-  'log.autoDelete'        : 'LOG · Auto-deleted after 30 days',
+  'log.autoDelete'        : 'Auto-deleted after 30 days',
   'log.emptyDesc'         : 'No activity recorded yet',
   'log.noResultsDesc'     : 'Try adjusting your search keyword or filters',
 
@@ -1086,6 +1086,12 @@ const en: Record<string, string> = {
   'wa.blast.line3': 'Please make the payment soon. Thank you',
   // v11.11.1: jeda PIN setelah 5 kali salah
   'pin.tooMany': 'Too many attempts. Try again in {n} seconds.',
+  // K1/K2 Beranda (status dipisah; Belum bayar bulan ini vs Tunggakan)
+  'dashboard.insightUnpaidMonth': 'Unpaid this month',
+  'dashboard.arrearsCountLabel': 'customers in arrears',
+  'dashboard.arrearsNote': 'Same as the Arrears page. Includes inactive customers with older arrears.',
+  'dashboard.activeSummary': 'Active this month {active} customers · Inactive/not yet registered {na}',
+  'dashboard.ratioHint': 'Paid ÷ (Paid + Unpaid). Free not counted.',
 };
 
 export default en;

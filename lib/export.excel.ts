@@ -15,6 +15,7 @@
 import type { AppData, AppSettings } from '@/types';
 import { MONTHS, MONTHS_EN, APP_NAME, APP_VERSION_FULL } from './constants';
 import { getActiveLang, createTranslator, fillText } from './i18n';
+import { dateLocale } from './format';
 import { getPay, getMonthStatus, isNotApplicable } from './payment';
 import { getAllActiveZones, getMembersForZone } from './member';
 
@@ -26,7 +27,7 @@ import { getAllActiveZones, getMembersForZone } from './member';
 // v11.11.1: ekspor mengikuti bahasa app (Excel/PDF). Teks bahasa Indonesia TIDAK berubah dari sebelumnya.
 function exportLocale() {
   const lang = getActiveLang();
-  return { t: createTranslator(lang), months: lang === 'en' ? MONTHS_EN : MONTHS, dateLocale: lang === 'en' ? 'en-US' : 'id-ID' };
+  return { t: createTranslator(lang), months: lang === 'en' ? MONTHS_EN : MONTHS, dateLocale: dateLocale(lang) };
 }
 
 export function exportStatusLabel(data: AppData, zone: string, name: string, year: number, month: number): string {

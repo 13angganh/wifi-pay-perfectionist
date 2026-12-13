@@ -4,6 +4,8 @@
 // ══════════════════════════════════════════
 
 import type { AppData } from '@/types';
+import { getActiveLang } from './i18n';
+import { dateLocale } from './format';
 
 // ── Download helper ──
 function download(blob: Blob, filename: string) {
@@ -49,7 +51,7 @@ export async function doJSONShare(data: AppData): Promise<boolean> {
     if (canShareFile) {
       await navigator.share({
         title: 'WiFi Pay Backup',
-        text:  `Backup data WiFi Pay — ${new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })}`,
+        text:  `Backup data WiFi Pay — ${new Date().toLocaleDateString(dateLocale(getActiveLang()), { day:'numeric', month:'long', year:'numeric' })}`,
         files: [file],
       });
     } else {
@@ -57,7 +59,7 @@ export async function doJSONShare(data: AppData): Promise<boolean> {
       const url = URL.createObjectURL(blob);
       await navigator.share({
         title: 'WiFi Pay Backup',
-        text:  `Backup data WiFi Pay — ${new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })}
+        text:  `Backup data WiFi Pay — ${new Date().toLocaleDateString(dateLocale(getActiveLang()), { day:'numeric', month:'long', year:'numeric' })}
 File: ${filename}`,
         url,
       });

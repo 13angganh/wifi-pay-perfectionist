@@ -70,16 +70,16 @@ describe('computeDashboard — zona aktif', () => {
   });
 });
 
-describe('computeDashboard — hitungan status (Opsi A: gratis termasuk lunas, bukan belum)', () => {
+describe('computeDashboard — hitungan status (K1: Gratis dipisah, tidak dihitung Lunas dan tidak Belum)', () => {
   const r = computeDashboard(makeData(), settings(), Y, M);
   const by = (z: string) => r.zones.find(x => x.zone === z)!;
   it('KRS: 1 lunas, 1 belum', () => { expect(by('KRS')).toMatchObject({ members: 2, lunas: 1, belum: 1, free: 0, lunasPct: 50 }); });
-  it('TIMUR: BUDI lunas, CITRA gratis (lunas, bukan belum)', () => {
-    expect(by('TIMUR')).toMatchObject({ members: 2, lunas: 2, belum: 0, free: 1, lunasPct: 100 });
+  it('TIMUR: BUDI lunas, CITRA gratis (Gratis bukan Lunas dan bukan Belum)', () => {
+    expect(by('TIMUR')).toMatchObject({ members: 2, lunas: 1, belum: 0, free: 1, lunasPct: 100 });
   });
   it('total lintas zona', () => {
     expect(r.totalMembers).toBe(6);
-    expect(r.totalLunas).toBe(5);
+    expect(r.totalLunas).toBe(4);
     expect(r.totalBelum).toBe(1);
     expect(r.totalFree).toBe(1);
   });

@@ -211,12 +211,14 @@ export function titleText(id: string, name: string, lang: GreetLang): string {
   return def.text[lang](name.trim());
 }
 
-/** Baris konteks: berbobot menurut kekuatan sinyal, tidak mengulang baris terakhir; `roll` (0–1) tetap selama sesi. */
+/** Baris konteks: berbobot menurut kekuatan sinyal, tidak mengulang baris di riwayat (dan minimal tidak baris terakhir); `roll` (0–1) tetap selama sesi. */
 export function pickLine(opts: { ctx: GreetCtx; tone: GreetTone; lang: GreetLang; recent: string[]; roll: number }): { id: string; text: string } | null {
   const all = LINES.filter(l => l.tone === opts.tone && l.when(opts.ctx));
   if (!all.length) return null;
   const fresh = all.filter(l => !opts.recent.includes(l.id));
-  const pool = fresh.length ? fresh : all;
+  // Semua kandidat sudah ada di riwayat: setidaknya jangan ulang baris yang baru saja tampil (recent[0]) bila ada pilihan lain.
+  const notLast = all.filter(l => l.id !== opts.recent[0]);
+  const pool = fresh.length ? fresh : notLast.length ? notLast : all;
   const pick = weighted(pool, l => l.weight, () => opts.roll);
   return { id: pick.id, text: pick.text[opts.lang](opts.ctx) };
 }

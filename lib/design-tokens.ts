@@ -168,8 +168,10 @@ export function chartTheme(darkMode: boolean, theme?: 'dark' | 'light' | 'gold')
   const surf = isGold ? SURFACE_GOLD : darkMode ? SURFACE : SURFACE_LIGHT;
   const text = isGold ? TEXT_GOLD    : darkMode ? TEXT    : TEXT_LIGHT;
   return {
-    gridColor    : darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.07)',
-    tickColor    : text.txt3,
+    // K5-4: pada Emas, kisi memakai nada emas (token border Emas) dan teks sumbu memakai txt2 — txt3 Emas (#8A7055)
+    // hanya ±4,1:1 di atas kartu Emas (di bawah 4,5:1 untuk teks 10px); txt2 (#C4AA80) ±8,5:1. Terang/Gelap tidak berubah.
+    gridColor    : isGold ? SURFACE_GOLD.border : darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.07)',
+    tickColor    : isGold ? text.txt2 : text.txt3,
     legendColor  : text.txt2,
     tooltipBg    : surf.bg2,
     tooltipBorder: isGold ? 'rgba(201,149,42,0.25)' : darkMode ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.1)',

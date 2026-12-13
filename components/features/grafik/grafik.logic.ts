@@ -7,14 +7,14 @@
 // zona bawaan — daftar anggota lewat getMembersForZone, mode TOTAL = jumlah SEMUA zona aktif (getAllActiveZones),
 // tidak ada percabangan per-nama-zona.
 //
-// Tambahan yang DISETUJUI (A25, A26): Transaksi per bulan dan Pelanggan Aktif per bulan, dihitung dari getPay/isFree/isLunas
+// Tambahan yang DISETUJUI (A25, A26): Transaksi per bulan dan Pelanggan Aktif per bulan, dihitung dari getPay/isFree/getMonthStatus
 // (tanpa field data baru).
 // REDESAIN T12: komposisi status (donut) tidak menghitung member Belum terdaftar / Nonaktif pada bulan itu (N/A): bukan
 // bagian dari penyebut kepatuhan. Pendapatan, Transaksi, dan Pelanggan Aktif tetap dari pembayaran yang tercatat.
 // ══════════════════════════════════════════
 import { MONTHS } from '@/lib/constants';
 import { getAllActiveZones, getMembersForZone } from '@/lib/member';
-import { getMonthStatus, getPay, getZoneTotal, isFree, isLunas, isNotApplicable } from '@/lib/payment';
+import { getMonthStatus, getPay, getZoneTotal, isFree, isNotApplicable } from '@/lib/payment';
 import type { AppData, AppSettings } from '@/types';
 
 /** Nilai khusus `activeZone` untuk gabungan semua zona aktif. */
@@ -63,9 +63,14 @@ export function avgNonZero(values: readonly number[]): number {
   return nz.length ? Math.round(sum(nz) / nz.length) : 0;
 }
 
-/** Proyeksi bulan depan = rata-rata 3 bulan terakhir yang terisi sampai `nowMonth` (zip). */
-export function projection(mData: readonly number[], nowMonth: number): { value: number; basis: number } {
-  const last3 = mData.slice(0, nowMonth + 1).filter(v => v > 0).slice(-3);
+/**
+ * Proyeksi bulan depan = rata-rata 3 bulan terakhir yang terisi, HANYA dari bulan yang sudah selesai (K3): bulan berjalan
+ * (`nowMonth` di tahun berjalan) tidak dipakai karena rekap penagih masuk tanggal 1–10 bulan berikutnya. `prevYear` dan
+ * `curYear` = 12 total bulanan tahun lalu / tahun berjalan (dari zona yang sama), sehingga Januari/Februari tetap
+ * mendapat bulan dari tahun lalu.
+ */
+export function projection(prevYear: readonly number[], curYear: readonly number[], nowMonth: number): { value: number; basis: number } {
+  const last3 = [...prevYear, ...curYear.slice(0, nowMonth)].filter(v => v > 0).slice(-3);
   return { value: last3.length ? Math.round(sum(last3) / last3.length) : 0, basis: last3.length };
 }
 
@@ -96,10 +101,14 @@ export function transactionCount(data: AppData, zones: readonly string[], year: 
   return n;
 }
 
-/** A26 Pelanggan Aktif: member lunas atau gratis bulan itu. */
+/**
+ * A26 Pelanggan Aktif (K1, keputusan pemilik 13 Des 2026): Lunas + Belum + Gratis pada bulan itu. Sama dengan Beranda
+ * (totalMembers) dan statusBreakdown.total. Pelanggan Nonaktif / Belum terdaftar tanpa pembayaran (N/A) tidak dihitung.
+ * Sebelumnya hanya Lunas + Gratis sehingga pelanggan yang belum bayar ikut "hilang" dari Aktif.
+ */
 export function activeCustomerCount(data: AppData, zones: readonly string[], year: number, month: number): number {
   let n = 0;
-  for (const z of zones) for (const m of getMembersForZone(z, data)) if (isLunas(data, z, m, year, month)) n++;
+  for (const z of zones) for (const m of getMembersForZone(z, data)) if (!isNotApplicable(getMonthStatus(data, z, m, year, month))) n++;
   return n;
 }
 
@@ -109,6 +118,11 @@ export const series12 = (fn: (month: number) => number): number[] => MONTHS.map(
 /** Bulan sebelumnya dengan wrap tahun (Januari → Desember tahun lalu). */
 export function prevMonthOf(year: number, month: number): { year: number; month: number } {
   return month === 0 ? { year: year - 1, month: 11 } : { year, month: month - 1 };
+}
+
+/** Bulan berikutnya dengan wrap tahun (Desember → Januari tahun depan). */
+export function nextMonthOf(year: number, month: number): { year: number; month: number } {
+  return month === 11 ? { year: year + 1, month: 0 } : { year, month: month + 1 };
 }
 
 /**

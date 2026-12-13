@@ -9,7 +9,7 @@ import { DEFAULT_SETTINGS } from '@/types';
 import type { AppData } from '@/types';
 import {
   TOTAL_ZONE, activeCustomerCount, avgNonZero, compactRp, memberCount, monthTotals, pctChange, periodTotal,
-  prevMonthOf, projection, series12, statusBreakdown, transactionCount, withAlpha, yearTotals, zoneMonthTotals, zonesFor,
+  nextMonthOf, prevMonthOf, projection, series12, statusBreakdown, transactionCount, withAlpha, yearTotals, zoneMonthTotals, zonesFor,
 } from '../grafik.logic';
 
 const Y = 2026;
@@ -87,11 +87,30 @@ describe('rumus zip', () => {
     expect(avgNonZero([0, 100, 200, 0])).toBe(150);
     expect(avgNonZero([0, 0])).toBe(0);
   });
-  it('projection: rata-rata 3 bulan terakhir terisi sampai bulan sekarang', () => {
-    const m = [100, 0, 200, 300, 400, 0, 999, 0, 0, 0, 0, 0];
-    expect(projection(m, 4)).toEqual({ value: 300, basis: 3 });     // 200,300,400
-    expect(projection(m, 1)).toEqual({ value: 100, basis: 1 });
-    expect(projection([0, 0, 0], 2)).toEqual({ value: 0, basis: 0 });
+  // K3: proyeksi hanya dari bulan yang SUDAH SELESAI (bulan berjalan tidak dipakai); awal tahun mengambil dari tahun lalu.
+  const none = Array(12).fill(0) as number[];
+  it('projection: rata-rata 3 bulan terakhir terisi, BULAN BERJALAN TIDAK IKUT', () => {
+    const cur = [100, 0, 200, 300, 400, 0, 999, 0, 0, 0, 0, 0];
+    // bulan berjalan = Mei (4): 400 diabaikan, yang dipakai Jan(100), Mar(200), Apr(300)
+    expect(projection(none, cur, 4)).toEqual({ value: 200, basis: 3 });
+    // bulan berjalan = Feb (1): hanya Jan yang selesai
+    expect(projection(none, cur, 1)).toEqual({ value: 100, basis: 1 });
+    expect(projection(none, [0, 0, 0], 2)).toEqual({ value: 0, basis: 0 });
+  });
+  it('projection: Januari mengambil 3 bulan terisi terakhir dari tahun lalu (bukan 0)', () => {
+    const prev = [0, 0, 0, 0, 0, 0, 0, 10, 20, 30, 0, 60];
+    expect(projection(prev, [500, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0)).toEqual({ value: 37, basis: 3 }); // 20,30,60
+  });
+  it('projection: Februari memakai Des tahun lalu + Jan tahun ini; kurang dari 3 bulan terisi tetap dirata-rata', () => {
+    const prev = [...none]; prev[10] = 30; prev[11] = 60;
+    const cur = [...none]; cur[0] = 90; cur[1] = 5000;
+    expect(projection(prev, cur, 1)).toEqual({ value: 60, basis: 3 });      // 30,60,90
+    expect(projection([...none.slice(0, 11), 60], none, 0)).toEqual({ value: 60, basis: 1 });
+  });
+  it('nextMonthOf: Desember → Januari tahun berikutnya', () => {
+    expect(nextMonthOf(2026, 11)).toEqual({ year: 2027, month: 0 });
+    expect(nextMonthOf(2026, 9)).toEqual({ year: 2026, month: 10 });
+    expect(nextMonthOf(2026, 0)).toEqual({ year: 2026, month: 1 });
   });
   it('prevMonthOf: Januari → Desember tahun lalu', () => {
     expect(prevMonthOf(2026, 0)).toEqual({ year: 2025, month: 11 });
@@ -108,12 +127,30 @@ describe('komposisi dan A25/A26', () => {
   it('statusBreakdown TOTAL menjumlah semua zona', () => {
     expect(statusBreakdown(data(), ['KRS', 'SLK', 'TIMUR'], Y, 9)).toEqual({ lunas: 5, belum: 0, free: 1, total: 6 });
   });
-  it('A25 transactionCount: pembayaran tercatat bukan gratis; A26 activeCustomerCount: lunas + gratis', () => {
+  it('A25 transactionCount: pembayaran tercatat bukan gratis; A26 activeCustomerCount: Aktif = lunas + belum + gratis (K1)', () => {
     expect(transactionCount(data(), ['KRS'], Y, 9)).toBe(2);        // A (100) dan C (0 tercatat); B gratis tidak dihitung
     expect(activeCustomerCount(data(), ['KRS'], Y, 9)).toBe(3);     // A, B (gratis), C
     expect(transactionCount(data(), ['TIMUR'], Y, 9)).toBe(2);
     expect(activeCustomerCount(data(), ['KRS', 'SLK', 'TIMUR'], Y, 9)).toBe(6);
     expect(transactionCount(data(), ['KRS'], Y, 0)).toBe(0);
+  });
+  it('A26 (K1): pelanggan yang BELUM bayar tetap Aktif; hanya Nonaktif / Belum terdaftar (N/A) yang tidak dihitung', () => {
+    // KRS Sep: A lunas, B lunas, C belum → Aktif 3 (rumus lama lunas+gratis memberi 2)
+    expect(activeCustomerCount(data(), ['KRS'], Y, 8)).toBe(3);
+    // TIMUR Apr: T1 dan T2 sama-sama belum bayar → Aktif 2 (rumus lama 0)
+    expect(activeCustomerCount(data(), ['TIMUR'], Y, 3)).toBe(2);
+    // Aktif sama dengan statusBreakdown.total (Lunas + Belum + Gratis) di setiap bulan
+    for (let m = 0; m < 12; m++) {
+      expect(activeCustomerCount(data(), ['KRS', 'SLK', 'TIMUR'], Y, m))
+        .toBe(statusBreakdown(data(), ['KRS', 'SLK', 'TIMUR'], Y, m).total);
+    }
+    // N/A tidak dihitung: C nonaktif Sep (tanpa bayar) dan T2 belum terdaftar sampai Mei
+    const na = data({ memberPeriods: {
+      KRS__C: { joined: { y: 2023, m: 0 }, inactive: [{ fromY: Y, fromM: 8, toY: Y, toM: 8 }] },
+      TIMUR__T2: { joined: { y: Y, m: 4 } },
+    } });
+    expect(activeCustomerCount(na, ['KRS'], Y, 8)).toBe(2);
+    expect(activeCustomerCount(na, ['TIMUR'], Y, 3)).toBe(1);
   });
   it('series12 menghasilkan 12 nilai', () => {
     expect(series12(m => m)).toHaveLength(12);

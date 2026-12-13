@@ -1103,6 +1103,12 @@ const id: Record<string, string> = {
   'wa.blast.line3': 'Mohon segera melakukan pembayaran. Terima kasih',
   // v11.11.1: jeda PIN setelah 5 kali salah
   'pin.tooMany': 'Terlalu banyak percobaan. Coba lagi dalam {n} detik.',
+  // K1/K2 Beranda (status dipisah; Belum bayar bulan ini vs Tunggakan)
+  'dashboard.insightUnpaidMonth': 'Belum bayar bulan ini',
+  'dashboard.arrearsCountLabel': 'pelanggan menunggak',
+  'dashboard.arrearsNote': 'Sama dengan halaman Tunggakan. Termasuk pelanggan nonaktif yang masih punya tunggakan lama.',
+  'dashboard.activeSummary': 'Aktif bulan ini {active} pelanggan · Nonaktif/belum terdaftar {na}',
+  'dashboard.ratioHint': 'Lunas ÷ (Lunas + Belum). Gratis tidak dihitung.',
 };
 
 export default id;

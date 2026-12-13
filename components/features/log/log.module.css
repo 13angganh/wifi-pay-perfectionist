@@ -9,7 +9,10 @@
 
 .dates { display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--sp-2); }
 
-.count { color: var(--txt3); font-size: var(--fs-label); letter-spacing: .06em; margin-top: var(--sp-1); }
+.countBox { display: flex; flex-direction: column; gap: 2px; margin-top: var(--sp-1); }
+.count { color: var(--txt3); font-size: var(--fs-label); letter-spacing: .06em; }
+/* K5-2: catatan "dihapus otomatis setelah 30 hari" = baris kedua, lebih redup, supaya tidak menempel pada jumlah */
+.countNote { color: var(--txt3); font-size: var(--fs-label); letter-spacing: .02em; opacity: .85; }
 
 .groups { display: flex; flex-direction: column; gap: var(--sp-h); }
 .group { display: flex; flex-direction: column; gap: 6px; }

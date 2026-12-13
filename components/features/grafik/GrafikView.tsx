@@ -75,9 +75,10 @@ export default function GrafikView() {
     );
   }
 
+  const today = new Date();
   const ctx: GrafikCtx = {
     data: appData, zones, allZones: getAllActiveZones(settings), activeZone, color, customZones, year: selYear, lang, monthNames,
-    palette: paletteFor(theme), nowMonth: new Date().getMonth(),
+    palette: paletteFor(theme), nowMonth: today.getMonth(), nowYear: today.getFullYear(),
   };
 
   return (

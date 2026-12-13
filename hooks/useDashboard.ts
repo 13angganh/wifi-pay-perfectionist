@@ -14,10 +14,14 @@
 // diperbaiki di T9 (T4 §3 butir 1). Setelah T9, fungsi zoneTotal() di bawah boleh diganti
 // pemanggilan getZoneTotal (catatan T11).
 //
-// Aturan hitung dipertahankan dari v11.5.21 (Opsi A): member gratis termasuk "lunas";
-// "belum" tidak menghitung member gratis.
+// KEPUTUSAN PEMILIK K1 (13 Des 2026) membatalkan aturan lama "Opsi A": status dipisah, tidak dobel.
+// Untuk bulan terpilih tiap member masuk TEPAT SATU kelompok: Lunas, Belum, Gratis, atau Nonaktif/Belum terdaftar (N/A).
+// Gratis TIDAK dihitung Lunas. Aktif (ZoneStat.members) = Lunas + Belum + Gratis. Rasio Lunas = Lunas / (Lunas + Belum);
+// Gratis tidak masuk penyebut karena tidak membayar.
 // REDESAIN T12: member Belum terdaftar / Nonaktif pada bulan itu (tanpa pembayaran) = N/A: tidak masuk lunas, belum,
-// maupun penyebut persen (ZoneStat.members = member yang TERHITUNG bulan itu). Pendapatan tetap dari pembayaran apa adanya.
+// gratis, maupun Aktif. Pendapatan tetap dari pembayaran apa adanya.
+// K2: "Belum bayar bulan ini" (totalBelum) BERBEDA dari "Tunggakan" (arrearsCount = jumlah pelanggan menunggak, sama dengan
+// halaman Tunggakan mode TOTAL; pelanggan Nonaktif dengan tunggakan lama tetap terhitung).
 // ══════════════════════════════════════════
 'use client';
 
@@ -25,10 +29,12 @@ import { useAppStore } from '@/store/useAppStore';
 import { useShallow } from 'zustand/react/shallow';
 import {
   getPay, isFree, getArrears, getPrevMonth, calcPctDelta, getMonthStatus, isNotApplicable,
-  getAllActiveZones, getMembersForZone,
+  getAllActiveZones, getMembersForZone, rp,
 } from '@/lib/helpers';
+import type { GreetStats } from '@/lib/greeting';
 import { useT } from '@/hooks/useT';
 import { MONTHS, MONTHS_EN } from '@/lib/constants';
+import { formatDateShort } from '@/lib/format';
 import type { AppData, AppSettings } from '@/types';
 
 export interface ZoneStat {
@@ -36,11 +42,12 @@ export interface ZoneStat {
   total:   number;          // pendapatan zona pada periode (satuan ribu, sama dgn payments)
   prev:    number;          // pendapatan zona bulan sebelumnya
   pct:     number | null;   // perubahan persen vs bulan lalu (null = tidak ada baseline)
-  members: number;          // jumlah member zona yang TERHITUNG bulan itu (N/A tidak masuk — penyebut persen)
-  lunas:   number;          // termasuk gratis (Opsi A)
-  belum:   number;          // tidak termasuk gratis
+  members: number;          // Aktif bulan itu = lunas + belum + free (N/A tidak masuk)
+  lunas:   number;          // bayar, BUKAN gratis (K1)
+  belum:   number;
   free:    number;
-  lunasPct: number;         // lunas / members, dibulatkan
+  billable: number;         // lunas + belum = penyebut rasio (Gratis tidak membayar)
+  lunasPct: number;         // lunas / billable, dibulatkan (0 bila billable = 0)
 }
 
 export interface ArrearItem {
@@ -55,12 +62,20 @@ export interface DashboardData {
   totalOps: number; netIncome: number;
   /** pendapatan total (semua zona aktif) untuk 6 bulan berakhir di periode terpilih, urut lama → baru */
   history: { y: number; m: number; total: number }[];
-  totalLunas: number; totalBelum: number; totalFree: number; totalMembers: number;
+  totalLunas: number; totalBelum: number; totalFree: number;
+  /** Aktif bulan itu = totalLunas + totalBelum + totalFree */
+  totalMembers: number;
+  /** totalLunas + totalBelum: penyebut rasio Lunas */
+  totalBillable: number;
   /** semua member terdaftar di zona aktif (termasuk yang N/A bulan ini) — untuk keadaan kosong/memuat */
   totalListed: number;
-  tunggakanDelta: number | null;        // % perubahan jumlah belum bayar vs bulan lalu
+  /** Nonaktif / Belum terdaftar bulan itu = totalListed − totalMembers */
+  totalNA: number;
+  tunggakanDelta: number | null;        // % perubahan jumlah BELUM BAYAR BULAN INI vs bulan lalu
   lunasPctNow: number; lunasPctDelta: number;   // poin persentase
   topTunggak: ArrearItem[];             // semua, sudah terurut turun; tampilan memotong 5
+  /** jumlah pelanggan menunggak (= topTunggak.length = baris halaman Tunggakan mode TOTAL); BEDA dari totalBelum (K2) */
+  arrearsCount: number;
 }
 
 /** Total pembayaran satu zona pada satu bulan; mendukung zona kustom. */
@@ -75,11 +90,11 @@ function zoneCounts(data: AppData, zone: string, year: number, month: number) {
     const s = getMonthStatus(data, zone, m, year, month);
     if (isNotApplicable(s)) continue;
     tracked++;
-    if (s === 'free') { free++; lunas++; }
+    if (s === 'free') free++;
     else if (s === 'lunas') lunas++;
     else belum++;
   }
-  return { members: tracked, lunas, belum, free };
+  return { members: tracked, lunas, belum, free, billable: lunas + belum };
 }
 
 /** n bulan berakhir di (year, month), urut lama → baru. */
@@ -104,7 +119,7 @@ export function computeDashboard(data: AppData, settings: AppSettings, dy: numbe
       zone, total, prev,
       pct: prev > 0 ? Math.round(((total - prev) / prev) * 100) : null,
       ...c,
-      lunasPct: c.members ? Math.round((c.lunas / c.members) * 100) : 0,
+      lunasPct: c.billable ? Math.round((c.lunas / c.billable) * 100) : 0,
     };
   });
 
@@ -121,21 +136,20 @@ export function computeDashboard(data: AppData, settings: AppSettings, dy: numbe
   const totalLunas   = sum(z => z.lunas);
   const totalBelum   = sum(z => z.belum);
   const totalFree    = sum(z => z.free);
+  const totalBillable = totalLunas + totalBelum;
 
-  // Insight: tunggakan & rasio lunas vs bulan lalu (semua zona aktif)
-  let belumPrev = 0, lunasPrev = 0, trackedPrev = 0;
+  // Insight: belum bayar bulan ini & rasio lunas vs bulan lalu (semua zona aktif). Rumus sama dengan bulan terpilih (K1).
+  let belumPrev = 0, lunasPrev = 0;
   for (const zone of zoneKeys) {
     for (const m of getMembersForZone(zone, data)) {
       const s = getMonthStatus(data, zone, m, prevDy, prevDm);
-      if (isNotApplicable(s)) continue;
-      trackedPrev++;
-      if (s === 'free' || s === 'lunas') lunasPrev++;
-      if (s === 'belum') belumPrev++;
+      if (s === 'lunas') lunasPrev++;
+      else if (s === 'belum') belumPrev++;
     }
   }
   const tunggakanDelta = calcPctDelta(totalBelum, belumPrev);
-  const lunasPctNow    = totalMembers ? Math.round((totalLunas / totalMembers) * 100) : 0;
-  const lunasPctPrev   = trackedPrev ? Math.round((lunasPrev / trackedPrev) * 100) : 0;
+  const lunasPctNow    = totalBillable ? Math.round((totalLunas / totalBillable) * 100) : 0;
+  const lunasPctPrev   = lunasPrev + belumPrev ? Math.round((lunasPrev / (lunasPrev + belumPrev)) * 100) : 0;
 
   // Tunggakan terbanyak (lintas zona aktif)
   const topTunggak: ArrearItem[] = [];
@@ -160,9 +174,24 @@ export function computeDashboard(data: AppData, settings: AppSettings, dy: numbe
   return {
     dy, dm, prevDy, prevDm, zones,
     totalIncome, totalPrev, totalPct, totalOps, netIncome: totalIncome - totalOps,
-    history, totalLunas, totalBelum, totalFree, totalMembers, totalListed,
+    history, totalLunas, totalBelum, totalFree, totalMembers, totalBillable, totalListed,
+    totalNA: totalListed - totalMembers,
     tunggakanDelta, lunasPctNow, lunasPctDelta: lunasPctNow - lunasPctPrev,
-    topTunggak,
+    topTunggak, arrearsCount: topTunggak.length,
+  };
+}
+
+/**
+ * Bahan sapaan Beranda (lib/greeting.ts). `members` = penyebut rasio (Lunas + Belum), BUKAN Aktif yang memuat Gratis,
+ * supaya kalimat "N dari M sudah lunas" sejalan dengan Rasio Lunas di Beranda (K1).
+ */
+export type GreetSource = Pick<DashboardData, 'dy' | 'dm' | 'totalBillable' | 'totalLunas' | 'totalBelum' | 'lunasPctNow' | 'totalIncome' | 'totalPct' | 'topTunggak'>;
+export function greetStatsFrom(d: GreetSource, now: Date): GreetStats {
+  return {
+    current: d.dy === now.getFullYear() && d.dm === now.getMonth(),
+    members: d.totalBillable, lunas: d.totalLunas, belum: d.totalBelum, lunasPct: d.lunasPctNow,
+    hasIncome: d.totalIncome > 0, incomeLabel: rp(d.totalIncome), incomePct: d.totalPct,
+    arrears: d.topTunggak[0] ? { name: d.topTunggak[0].name, count: d.topTunggak[0].count } : null,
   };
 }
 
@@ -175,7 +204,7 @@ export function useDashboard() {
   const data = computeDashboard(appData, settings, selYear, selMonth);
 
   const lastBackup = typeof window !== 'undefined' ? localStorage.getItem('wp_last_backup') : null;
-  const backupLbl  = lastBackup ? new Date(+lastBackup).toLocaleDateString('id-ID') : t('common.noData');
+  const backupLbl  = lastBackup ? formatDateShort(+lastBackup, lang) : t('common.noData');
   const bulanLbl   = `${MONTH_NAMES[selMonth]} ${selYear}`;
 
   return { ...data, MONTH_NAMES, bulanLbl, backupLbl, syncStatus };

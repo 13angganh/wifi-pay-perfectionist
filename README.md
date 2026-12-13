@@ -1,6 +1,35 @@
-# WiFi Pay Next — Update v11.11.2
+# WiFi Pay Next — Update v11.11.3
 
 > Redesain UI/UX menyeluruh (tahap T6–T11): tampilan baru dengan 3 tema (Terang/Gelap/Emas), Mode Navigasi (Bottom/Sidebar), Posisi Toast, Pusat Notifikasi, dan layar Log, Operasional, Pengaturan versi baru. **Logika bisnis zip v11.7.1 dipertahankan**; perubahan logika hanya yang disetujui user (Register Tambahan A1–A3 dan A27–A29, serta perbaikan zona kustom). Rincian lengkap per tahap: `docs/REDESAIN-MANIFEST.md`.
+
+## v11.11.3 — Beranda status terpisah, proyeksi Grafik, log Aktivitas tidak ganda, kosmetik, Next.js 16.5.1
+
+Hasil uji baca-saja v11.11.2 pada data produksi dan keputusan pemilik (2026-12-13). Data pelanggan, struktur Firebase, format key pembayaran, dan `database.rules.json` TIDAK berubah; tidak ada migrasi dan tidak ada penulisan otomatis ke Firebase.
+
+**Beranda dan Grafik (status dipisah)**
+- **Lunas, Belum, Gratis, dan Nonaktif/N/A kini terpisah** di semua layar (dulu Gratis ikut dihitung Lunas). Pada bulan terpilih setiap pelanggan masuk tepat satu kelompok. Aktif = Lunas + Belum + Gratis; Rasio Lunas = Lunas ÷ (Lunas + Belum), termasuk selisih terhadap bulan lalu. Kartu zona menampilkan `lunas/tagihan Lunas (%) · N Gratis`. Sumber: `hooks/useDashboard.ts`.
+- **"Belum bayar bulan ini" dibedakan dari "Tunggakan".** Tunggakan Terbanyak menyebut jumlah pelanggan menunggak dan angkanya sama dengan halaman Tunggakan (pelanggan nonaktif boleh memiliki sisa tunggakan lama).
+- **Grafik → Proyeksi** tidak lagi memakai bulan berjalan (rekap penagih masuk tanggal 1–10 bulan berikutnya): hanya bulan yang sudah selesai, memakai tahun sebelumnya pada Januari/Februari, mengikuti zona terpilih, dan label bulan-tahun benar (Des 2026 → Jan 2027). **Pelanggan Aktif** di Grafik kini menghitung semua yang bukan N/A (Lunas + Belum + Gratis).
+
+**Aktivitas (log) tidak lagi ganda**
+- **Rekap:** tombol Simpan dulu menulis dua kali (blur input lalu klik) sehingga satu aksi tercatat dua kali. Kini ada penjaga "sedang menyimpan", dan Simpan tanpa perubahan tidak menulis serta tidak mencatat log. Di mode tanggal otomatis tanggal tidak dibandingkan, jadi tanggal bayar lama tidak tertimpa. Nilai 0 tetap nilai sah (akumulasi, lunas). Sumber: `RekapModal.tsx`.
+- **Operasional:** blur dibandingkan dengan data store terkini, bukan salinan render, sehingga blur ganda tidak menulis dua kali. Edit yang memang berbeda tetap satu log per edit.
+- Yang ganda hanya log; data pembayaran dan operasional tidak pernah ganda. Log lama tidak diubah (hilang sendiri setelah 30 hari).
+
+**Sapaan**
+- Perbaikan tes `useGreeting` yang kadang gagal: bila semua kandidat sudah ada di riwayat, baris sapaan terakhir bisa terulang (`lib/greeting.ts`).
+
+**Kosmetik**
+- **Operasional:** kartu Pendapatan Bersih tidak lagi tertutup tombol +; ruang kosong dihitung dari token `--fab-size` dan memperhitungkan mode sidebar (≥ 720px) serta Teks Besar (berlaku juga di Pelanggan).
+- **Aktivitas:** header dipisah menjadi dua baris ("115 dari 115" dan catatan hapus otomatis 30 hari).
+- **Tanggal dan jam mengikuti bahasa aplikasi** lewat satu sumber (`lib/format.ts`: id-ID / en-GB), termasuk ekspor WA, Excel/PDF, dan JSON. Dulu sebagian mengikuti bahasa browser. Ada tes penjaga yang memindai kode sumber.
+- **Grafik tema Emas:** teks sumbu (kontras ±4,1 → ±8,5:1) dan garis kisi memakai token tema; Terang dan Gelap tidak berubah.
+- **Operasional:** pilihan tahun sama dengan layar lain (2023–2028).
+
+**Dependensi**
+- **Next.js 16.4.3 → 16.5.1 (stabil terbaru) dan `eslint-config-next` 16.4.3 → 16.5.1**, diperbarui bersama dan dipasang dengan versi persis. Menutup advisori `next` 16.4.x dan pengingat upgrade keamanan saat `next dev`. `npm audit fix` (hanya `package-lock.json`, tanpa `--force`) memperbarui `websocket-driver`, `dompurify`, `cross-spawn`, dan `minimatch`. **`npm audit` = 0 temuan** (sebelumnya 5: 1 sedang, 2 tinggi, 2 kritis).
+- Versi `APP_VERSION` dan `package.json` = 11.11.3.
+- **Test:** 1281 → 1350 test (81 → 87 file); `tsc`, `eslint .`, dan build produksi lolos.
 
 ## v11.11.2 — Lencana Pengaturan konsisten, Pendapatan Bersih datar, audit bersih
 
@@ -1497,7 +1526,7 @@ v11.2 Next — Patch Perbaikan (Apr 2026)
 
 ---
 
-*WiFi Pay Next v11.11.2 · [@13angganh](https://github.com/13angganh)*
+*WiFi Pay Next v11.11.3 · [@13angganh](https://github.com/13angganh)*
 
 ---
 

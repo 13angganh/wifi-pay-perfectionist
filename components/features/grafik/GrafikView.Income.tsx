@@ -20,14 +20,14 @@ import { KpiGrid } from '@/components/ui/KpiCard';
 import { Select } from '@/components/ui/Select';
 import { cartesianOptions } from './grafik.chart';
 import {
-  TOTAL_ZONE, avgNonZero, monthTotals, pctChange, periodTotal, projection, withAlpha, yearTotals, zoneMonthTotals,
+  TOTAL_ZONE, avgNonZero, monthTotals, nextMonthOf, pctChange, periodTotal, projection, withAlpha, yearTotals, zoneMonthTotals,
 } from './grafik.logic';
 import { ChartCard, ChartFrame, Kpi, Legend, type GrafikCtx } from './GrafikView.Parts';
 import g from './grafik.module.css';
 
 export default function IncomeTab({ ctx }: { ctx: GrafikCtx }) {
   const t = useT();
-  const { data, zones, allZones, activeZone, color, customZones, year, lang, monthNames, palette, nowMonth } = ctx;
+  const { data, zones, allZones, activeZone, color, customZones, year, lang, monthNames, palette, nowMonth, nowYear } = ctx;
 
   // Dua periode (zip): periode 1 = bulan lalu tahun ini, periode 2 = bulan yang sama tahun lalu.
   const now = new Date();
@@ -50,9 +50,10 @@ export default function IncomeTab({ ctx }: { ctx: GrafikCtx }) {
   const prevYTotal = curYi > 0 ? yData[curYi - 1] : 0;
 
   // ── Proyeksi ──
-  const proj = projection(mData, nowMonth);
-  const nextIdx = (nowMonth + 1) % 12;
-  const nextLabel = monthNames[nextIdx];
+  // K3: berbasis HARI INI (bukan tahun filter), zona yang sama dengan grafik (`zones`), hanya bulan yang sudah selesai.
+  const proj = projection(monthTotals(data, zones, nowYear - 1), monthTotals(data, zones, nowYear), nowMonth);
+  const next = nextMonthOf(nowYear, nowMonth);
+  const nextLabel = monthNames[next.month];
 
   // ── Dua periode ──
   const p1Total = periodTotal(data, zones, p1Year, p1Month);
@@ -134,7 +135,7 @@ export default function IncomeTab({ ctx }: { ctx: GrafikCtx }) {
             <div className={g.projRow}>
               <div>
                 <b className={clsx('wp-num', g.projVal)}>{rp(proj.value)}</b>
-                <div className="wp-t-cap">{nextLabel} {year}</div>
+                <div className="wp-t-cap">{nextLabel} {next.year}</div>
               </div>
               <div className={g.projR}>
                 <div className="wp-t-cap">{t('grafik.basedOn')}</div>

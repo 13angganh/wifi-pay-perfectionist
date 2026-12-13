@@ -160,4 +160,60 @@ describe('baris konteks', () => {
     expect(pickLine({ ctx: c, tone: 'formal', lang: 'id', recent: [], roll: 0.3 })!.id).toBe(a.id);
     for (let k = 0; k < 40; k++) expect(pickLine({ ctx: c, tone: 'formal', lang: 'id', recent: [a.id], roll: k / 40 })!.id).not.toBe(a.id);
   });
+
+  // Regresi: bila SEMUA kandidat sudah ada di riwayat (kandidat ≤ HISTORY_KEEP), baris yang baru saja tampil (recent[0])
+  // tidak boleh terpilih lagi selama masih ada kandidat lain. Deterministik: tanpa jam sistem dan tanpa acak.
+  describe('semua kandidat sudah ada di riwayat', () => {
+    const ROLLS = Array.from({ length: 101 }, (_, k) => k / 100).concat([0.999999]);
+    const idsOf = (c: GreetCtx, tone: GreetTone): string[] => {
+      const out = new Set<string>();
+      for (let k = 0; k <= 200; k++) { const l = pickLine({ ctx: c, tone, lang: 'id', recent: [], roll: k / 200 }); if (l) out.add(l.id); }
+      return [...out];
+    };
+    // Beragam kalender & data supaya jumlah kandidat bervariasi (1 s.d. banyak), termasuk kasus Minggu pagi.
+    const CTXS: GreetCtx[] = [];
+    for (const hour of [2, 9, 13, 16, 20]) for (const weekday of [0, 1, 3, 5]) for (const day of [2, 15, 29, 30]) {
+      for (const st of [{}, { current: false }, { belum: 0, lunas: 107, lunasPct: 100 }, { lunasPct: 80, belum: 20 }, { incomePct: null }, { hasIncome: false, arrears: null }, { arrears: { name: 'ANA', count: 1 }, incomePct: 3 }]) {
+        CTXS.push(ctx({ hour, weekday, day, daysInMonth: 30, ...st }));
+      }
+    }
+
+    it('hasil tidak pernah sama dengan recent[0] bila ada ≥ 2 kandidat (semua nilai roll)', () => {
+      let checked = 0;
+      const seenSets = new Set<string>(); // himpunan kandidat yang sama cukup diuji sekali
+      for (const c of CTXS) for (const tone of TONES) {
+        const all = idsOf(c, tone);
+        if (all.length < 2 || all.length > HISTORY_KEEP) continue;
+        const sig = `${tone}:${[...all].sort().join(',')}`;
+        if (seenSets.has(sig)) continue;
+        seenSets.add(sig);
+        for (const last of all) {
+          const recent = [last, ...all.filter(id => id !== last)];
+          for (const roll of ROLLS) {
+            const got = pickLine({ ctx: c, tone, lang: 'id', recent, roll })!;
+            expect(got.id, `${tone} jam ${c.clock.hour} hari ${c.clock.day} pekan ${c.clock.weekday} recent=${recent.join(',')} roll=${roll}`).not.toBe(last);
+            expect(all).toContain(got.id);
+            checked++;
+          }
+        }
+      }
+      expect(checked).toBeGreaterThan(300); // pastikan kasus ini benar-benar teruji (bukan lolos karena tidak ada kasus)
+    });
+
+    it('kandidat hanya satu: boleh mengulang (tidak ada alternatif)', () => {
+      const c = ctx({ current: false, weekday: 3 }); // hanya 'ever-*'
+      for (const tone of TONES) {
+        const all = idsOf(c, tone);
+        expect(all).toHaveLength(1);
+        for (const roll of ROLLS) expect(pickLine({ ctx: c, tone, lang: 'id', recent: [all[0]], roll })!.id).toBe(all[0]);
+      }
+    });
+
+    it('tetap memilih dari kandidat yang BELUM ada di riwayat bila ada (recent[0] tidak relevan)', () => {
+      const c = ctx({ current: false, weekday: 1, hour: 1 }); // mon-*, late-*, ever-*
+      const all = idsOf(c, 'formal');
+      expect(all.length).toBe(3);
+      for (const roll of ROLLS) expect(pickLine({ ctx: c, tone: 'formal', lang: 'id', recent: [all[0], all[1]], roll })!.id).toBe(all[2]);
+    });
+  });
 });

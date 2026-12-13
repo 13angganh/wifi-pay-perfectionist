@@ -69,8 +69,10 @@ export function TopArrearsCard({
     <Card className={s.rise} style={rise(6)}>
       <div className={s.sec}>
         <WarningCircle weight="regular" aria-hidden="true" />
-        <span>{t('dashboard.topArrears')}</span>
+        <span className={s.secGrow}>{t('dashboard.topArrears')}</span>
+        <b className="wp-num" style={{ color: 'var(--c-belum)' }}>{d.arrearsCount} {t('dashboard.arrearsCountLabel')}</b>
       </div>
+      <div className="wp-t-micro" style={{ marginTop: 4 }}>{t('dashboard.arrearsNote')}</div>
       <div style={{ marginTop: 6 }}>
         {top.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '16px 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>

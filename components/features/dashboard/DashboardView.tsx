@@ -12,9 +12,8 @@ import { useAppStore } from '@/store/useAppStore';
 import { useShallow } from 'zustand/react/shallow';
 import { getYears } from '@/lib/constants';
 import { useT } from '@/hooks/useT';
-import { useDashboard } from '@/hooks/useDashboard';
+import { useDashboard, greetStatsFrom } from '@/hooks/useDashboard';
 import { useGreeting } from '@/hooks/useGreeting';
-import { rp } from '@/lib/helpers';
 import type { GreetSlot, GreetStats } from '@/lib/greeting';
 import { CardFilter, Vis } from '@/components/ui/CardFilter';
 
@@ -51,14 +50,12 @@ export default function DashboardView() {
   const dyNow = d.dy, dmNow = d.dm;
   const stats = useMemo<GreetStats | null>(() => {
     if (d.syncStatus === 'loading' && d.totalListed === 0) return null;
-    const now = new Date();
-    return {
-      current: dyNow === now.getFullYear() && dmNow === now.getMonth(),
-      members: d.totalMembers, lunas: d.totalLunas, belum: d.totalBelum, lunasPct: d.lunasPctNow,
-      hasIncome: d.totalIncome > 0, incomeLabel: rp(d.totalIncome), incomePct: d.totalPct,
-      arrears: d.topTunggak[0] ? { name: d.topTunggak[0].name, count: d.topTunggak[0].count } : null,
-    };
-  }, [d.syncStatus, d.totalListed, d.totalMembers, d.totalLunas, d.totalBelum, d.lunasPctNow, d.totalIncome, d.totalPct, d.topTunggak, dyNow, dmNow]);
+    // K1: members = Lunas + Belum (penyebut rasio), lihat greetStatsFrom di hooks/useDashboard.ts
+    return greetStatsFrom({
+      dy: dyNow, dm: dmNow, totalBillable: d.totalBillable, totalLunas: d.totalLunas, totalBelum: d.totalBelum,
+      lunasPctNow: d.lunasPctNow, totalIncome: d.totalIncome, totalPct: d.totalPct, topTunggak: d.topTunggak,
+    }, new Date());
+  }, [d.syncStatus, d.totalListed, d.totalBillable, d.totalLunas, d.totalBelum, d.lunasPctNow, d.totalIncome, d.totalPct, d.topTunggak, dyNow, dmNow]);
   const greet = useGreeting(stats);
   const GreetIcon = GREET_ICON[greet.slot];
   // REDESAIN T12: keadaan kosong/memuat mengikuti SEMUA member terdaftar (totalListed), bukan hanya yang terhitung bulan ini.

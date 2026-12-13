@@ -15,6 +15,8 @@ import {
 import { Card } from '@/components/ui/Card';
 import { IconTile, type TileTone } from '@/components/ui/IconTile';
 import { useT } from '@/hooks/useT';
+import { useAppStore } from '@/store/useAppStore';
+import { formatDateShort, formatTimeShort, type DateLang } from '@/lib/format';
 import type { ActivityLog } from '@/types';
 import s from './dashboard.module.css';
 
@@ -51,18 +53,19 @@ export function extractAmount(action: string, detail?: string): string | null {
 }
 
 /** "Hari ini, 10:24" / "Kemarin, 18:30" / tanggal lokal (format tanggal sama dengan Log). */
-export function formatActivityTime(ts: number, now: Date, labels: { today: string; yesterday: string }): string {
+export function formatActivityTime(ts: number, now: Date, labels: { today: string; yesterday: string }, lang: DateLang = 'id'): string {
   const d = new Date(ts);
-  const hm = d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  const hm = formatTimeShort(d, lang);
   const startOf = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
   const diffDays = Math.round((startOf(now) - startOf(d)) / 86_400_000);
   if (diffDays === 0) return `${labels.today}, ${hm}`;
   if (diffDays === 1) return `${labels.yesterday}, ${hm}`;
-  return `${d.toLocaleDateString()} ${hm}`;
+  return `${formatDateShort(d, lang)} ${hm}`;
 }
 
 export function RecentActivity({ logs, onSeeAll }: { logs: ActivityLog[]; onSeeAll: () => void }) {
   const t = useT();
+  const lang: DateLang = useAppStore(s => s.settings.language) === 'en' ? 'en' : 'id';
   const [now] = useState(() => new Date());
   const items = [...(logs || [])].sort((a, b) => b.ts - a.ts).slice(0, MAX_ITEMS);
   const labels = { today: t('dashboard.today'), yesterday: t('dashboard.yesterday') };
@@ -90,7 +93,7 @@ export function RecentActivity({ logs, onSeeAll }: { logs: ActivityLog[]; onSeeA
                 <span>{l.detail || l.user || ''}</span>
               </div>
               <div className={s.actEnd}>
-                <time dateTime={new Date(l.ts).toISOString()}>{formatActivityTime(l.ts, now, labels)}</time>
+                <time dateTime={new Date(l.ts).toISOString()}>{formatActivityTime(l.ts, now, labels, lang)}</time>
                 {amount && <b className="wp-num">{amount}</b>}
               </div>
             </div>

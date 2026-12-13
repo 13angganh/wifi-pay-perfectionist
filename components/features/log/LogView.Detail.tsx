@@ -14,7 +14,7 @@ import type { ActivityLog } from '@/types';
 import { formatFull, logKind } from './log.logic';
 import l from './log.module.css';
 
-export default function LogDetailSheet({ log, onClose }: { log: ActivityLog; onClose: () => void }) {
+export default function LogDetailSheet({ log, lang = 'id', onClose }: { log: ActivityLog; lang?: 'id' | 'en'; onClose: () => void }) {
   const t = useT();
   const meta = getActivityMeta(log.action);
   const kind = logKind(log.action);
@@ -28,7 +28,7 @@ export default function LogDetailSheet({ log, onClose }: { log: ActivityLog; onC
         <dl className={l.dl}>
           {log.detail && (<><dt>{t('log.detailNote')}</dt><dd>{log.detail}</dd></>)}
           {amount && (<><dt>{t('log.detailAmount')}</dt><dd className="wp-num">{amount}</dd></>)}
-          <dt>{t('log.detailWhen')}</dt><dd>{formatFull(log.ts)}</dd>
+          <dt>{t('log.detailWhen')}</dt><dd>{formatFull(log.ts, lang)}</dd>
           <dt>{t('log.detailActor')}</dt><dd>{log.user || '—'}</dd>
           <dt>{t('log.detailKind')}</dt><dd><Badge variant={kind === 'pay' ? 'lunas' : kind === 'sys' ? 'warning' : 'neutral'}>{kindLabel}</Badge></dd>
         </dl>

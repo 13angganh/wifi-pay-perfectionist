@@ -73,7 +73,7 @@ export default function LogStatsSheet({ logs, year, month, lang, onClose, onOpen
                   <button key={`${r.ts}-${i}`} type="button" className={l.recentRow} onClick={() => onOpen(r)} aria-label={`${t('log.openDetail')}: ${stripActionTag(r.action)}`}>
                     <IconTile icon={meta.icon} tone={meta.tone} size="sm" />
                     <span className={l.recentTx}><b>{stripActionTag(r.action)}</b>{r.detail && <small>{r.detail}</small>}</span>
-                    <span className={l.recentTime}><Clock aria-hidden="true" /> {formatClock(r.ts)}</span>
+                    <span className={l.recentTime}><Clock aria-hidden="true" /> {formatClock(r.ts, lang)}</span>
                   </button>
                 );
               })}

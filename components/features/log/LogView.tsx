@@ -54,7 +54,7 @@ export default function LogView() {
   const counts = countByKind(base);
   const active = isFilterActive(filter);
   const shown = filtered.slice(0, LOG_LIMIT);
-  const groups = groupByDay(shown, new Date(), { today: t('dashboard.today'), yesterday: t('dashboard.yesterday') });
+  const groups = groupByDay(shown, new Date(), { today: t('dashboard.today'), yesterday: t('dashboard.yesterday') }, lang);
 
   // Pusat Notifikasi → Detail Log (permintaan tertunda saat layar dibuka + event saat sudah terbuka)
   useEffect(() => {
@@ -124,8 +124,10 @@ export default function LogView() {
           action={<Button variant="secondary" size="sm" onClick={() => window.location.reload()}>{t('common.retry')}</Button>} />
       ) : (
         <>
-          <div className={l.count}>
-            {filtered.length} {t('log.countOf')} {logs.length} {t('log.autoDelete')}
+          {/* K5-2: jumlah dan catatan auto-hapus = dua baris terpisah (sebelumnya menempel tanpa pemisah) */}
+          <div className={l.countBox}>
+            <div className={l.count} data-testid="log-count">{filtered.length} {t('log.countOf')} {logs.length}</div>
+            <div className={l.countNote} data-testid="log-note">{t('log.autoDelete')}</div>
           </div>
           <div id="log-items" className={l.groups}>
             {filtered.length === 0 ? (
@@ -153,7 +155,7 @@ export default function LogView() {
                         </span>
                         <span className={l.end}>
                           {amount && <em className={`wp-num ${l.amt}`}>{amount}</em>}
-                          <small>{formatClock(x.ts)}</small>
+                          <small>{formatClock(x.ts, lang)}</small>
                           <small className={l.who}>{x.user || '—'}</small>
                         </span>
                       </button>
@@ -166,7 +168,7 @@ export default function LogView() {
         </>
       )}
 
-      {detail && <LogDetailSheet key={detail.ts} log={detail} onClose={() => setDetail(null)} />}
+      {detail && <LogDetailSheet key={detail.ts} log={detail} lang={lang} onClose={() => setDetail(null)} />}
       {statsOpen && (
         <LogStatsSheet
           logs={base}

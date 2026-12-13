@@ -1,6 +1,16 @@
-# WiFi Pay Next — Update v11.11.3
+# WiFi Pay Next — Update v11.11.4
 
 > Redesain UI/UX menyeluruh (tahap T6–T11): tampilan baru dengan 3 tema (Terang/Gelap/Emas), Mode Navigasi (Bottom/Sidebar), Posisi Toast, Pusat Notifikasi, dan layar Log, Operasional, Pengaturan versi baru. **Logika bisnis zip v11.7.1 dipertahankan**; perubahan logika hanya yang disetujui user (Register Tambahan A1–A3 dan A27–A29, serta perbaikan zona kustom). Rincian lengkap per tahap: `docs/REDESAIN-MANIFEST.md`.
+
+## v11.11.4 — Tanggal bayar ikut terhapus saat pembayaran dihapus
+
+Perbaikan bug lama dari pemakaian v11.11.3 (2026-12-13). Struktur Firebase dan format key TIDAK berubah; tidak ada migrasi dan tidak ada penulisan massal ke data lama.
+
+- **Tanggal bayar sisa:** menghapus pembayaran (Rekap: kosongkan input atau tong sampah; Entri: tong sampah atau kosongkan nominal; serta jalur Urungkan) kini juga menghapus `memberInfo/{zona}__{nama}/date_{tahun}_{bulan}` dalam update atomik yang sama; bila penulisan gagal, pembayaran dan tanggal dikembalikan bersama. Dulu tanggal tertinggal dan tetap tampil di Riwayat Pembayaran. Hanya SATU kunci tanggal yang dihapus; tarif, catatan, dan tanggal bulan lain tidak disentuh. Sumber: `lib/payDate.ts` (`PayDatePatch.date` boleh `null` = hapus kunci), `RekapModal.tsx`, `MemberCard.tsx`.
+- **Urungkan (quick pay dan nominal diketik)** mengembalikan tanggal ke keadaan sebelumnya: dihapus bila pembayaran itu dulu tidak ada, atau tanggal lama dipulihkan bila pembayaran itu menimpa pembayaran lama. Kegagalan simpan quick pay di Entri juga ikut mengembalikan tanggal.
+- **Riwayat Pembayaran** hanya menampilkan tanggal bila bulan itu punya pembayaran (nilai 0 = akumulasi tetap dihitung ada), sehingga tanggal sisa dari data lama tidak lagi tampil tanpa mengubah data.
+- Versi `APP_VERSION` dan `package.json` = 11.11.4.
+- **Test:** 1350 → 1372 test (87 → 89 file); `tsc` dan `eslint .` bersih.
 
 ## v11.11.3 — Beranda status terpisah, proyeksi Grafik, log Aktivitas tidak ganda, kosmetik, Next.js 16.5.1
 
@@ -1526,7 +1536,7 @@ v11.2 Next — Patch Perbaikan (Apr 2026)
 
 ---
 
-*WiFi Pay Next v11.11.3 · [@13angganh](https://github.com/13angganh)*
+*WiFi Pay Next v11.11.4 · [@13angganh](https://github.com/13angganh)*
 
 ---
 

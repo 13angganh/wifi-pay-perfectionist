@@ -123,7 +123,9 @@ export default function RiwayatModal({ open, onClose }: Props) {
           <RiwayatMonthRow
             key={mi}
             displayName={`${displayName} ${riwayatYear}`}
-            tgl={(info[`date_${riwayatYear}_${mi}`] as string) || ''}
+            // v11.11.4: tanggal hanya tampil bila bulan itu punya pembayaran (nilai 0 = akumulasi tetap dianggap ada);
+            // tanggal sisa dari pembayaran yang sudah dihapus tidak tampil — data tidak diubah.
+            tgl={getPay(appData, riwayatZone, riwayatName, riwayatYear, mi) !== null ? (info[`date_${riwayatYear}_${mi}`] as string) || '' : ''}
             value={getPay(appData, riwayatZone, riwayatName, riwayatYear, mi)}
             isFree={isFree(appData, riwayatZone, riwayatName, riwayatYear, mi)}
             na={(s => (isNotApplicable(s) ? s : null))(getMonthStatus(appData, riwayatZone, riwayatName, riwayatYear, mi))}

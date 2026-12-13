@@ -8,7 +8,7 @@ import { useRef, useState } from 'react';
 import { useAppStore } from '@/store/useAppStore';
 import { MONTHS_EN, MONTHS } from '@/lib/constants';
 import { getPay, isFree, rp, getKey, getMonthStatus, isNotApplicable } from '@/lib/helpers';
-import { localDateISO, resolvePayDate, setPayDate, payDatePatch, applyPayDatePatch, readPayDate, restorePayDate, type PayDatePatch } from '@/lib/payDate';
+import { localDateISO, resolvePayDate, setPayDate, payDatePatch, payDateClearPatch, payDateUndoPatch, applyPayDatePatch, readPayDate, restorePayDate, type PayDatePatch } from '@/lib/payDate';
 import { useT } from '@/hooks/useT';
 import { tLog } from '@/lib/i18n';
 import { persistPayment, persistPaymentGranular } from '@/lib/db';
@@ -151,10 +151,14 @@ export default function RekapModal({ inputDirty, modalClosing, onClose }: RekapM
     const k         = getKey(activeZone, name, selYear, month);
     const prevVal   = getPay(appData, activeZone, name, selYear, month);
     const snapshot  = appData; // simpan SEBELUM optimistic update, untuk rollback yang benar
+    const resolvedDate = manualDate();
     const newData = setPayDate(
       { ...appData, payments: { ...appData.payments, [k]: amt } },
-      activeZone, name, selYear, month, manualDate(),
+      activeZone, name, selYear, month, resolvedDate,
     );
+    // v11.11.4: Urungkan ikut mengembalikan tanggal bayar (hapus bila pembayarannya dulu tidak ada; pulihkan tanggal lama bila ada).
+    const wrote    = payDatePatch(activeZone, name, selYear, month, resolvedDate);
+    const undoDate = payDateUndoPatch(wrote, prevVal !== null, wrote ? readPayDate(appData, wrote) : undefined);
     // FIX 8+9: Optimistic — update state + toast LANGSUNG, Firebase async
     setAppData(newData);
     close({ name, month });
@@ -166,7 +170,7 @@ export default function RekapModal({ inputDirty, modalClosing, onClose }: RekapM
       const revert = { ...latest, payments: { ...latest.payments } };
       if (prevVal === null) delete revert.payments[k];
       else revert.payments[k] = prevVal;
-      await persist(revert, `[UNDO] ${tLog('log.action.undo')} ${name}`, tLog('log.detail.cancelledByUser'));
+      await persist(applyPayDatePatch(revert, undoDate), `[UNDO] ${tLog('log.action.undo')} ${name}`, tLog('log.detail.cancelledByUser'));
       showToast(`${name} ${t('entry.cancelled')}`, 'info');
     });
     // FIX: jika write Firebase di background ini gagal, beri tahu user secara eksplisit
@@ -203,7 +207,8 @@ export default function RekapModal({ inputDirty, modalClosing, onClose }: RekapM
       }
     }
     if (val === '') {
-      const ok = await persistPaymentOnly(k, null, `[DEL] ${tLog('log.action.deletePay')} Rekap ${activeZone} - ${name}`, `${MONTH_NAMES[month]} ${selYear}`);
+      // v11.11.4: hapus pembayaran = hapus juga tanggal bayarnya (update() atomik yang sama)
+      const ok = await persistPaymentOnly(k, null, `[DEL] ${tLog('log.action.deletePay')} Rekap ${activeZone} - ${name}`, `${MONTH_NAMES[month]} ${selYear}`, payDateClearPatch(activeZone, name, selYear, month));
       if (ok) {
         showToast(`${name} ${MONTH_NAMES[month]} ${t('common.deleted')}`, 'err');
         close();
@@ -238,7 +243,7 @@ export default function RekapModal({ inputDirty, modalClosing, onClose }: RekapM
       async () => {
         if (isSavingRef.current) return;   // K4: penyimpanan lain masih berjalan
         const k = getKey(activeZone, name, selYear, month);
-        const ok = await persistPaymentOnly(k, null, `[DEL] ${tLog('log.action.deletePay')} Rekap ${activeZone} - ${name}`, `${MONTH_NAMES[month]} ${selYear}`);
+        const ok = await persistPaymentOnly(k, null, `[DEL] ${tLog('log.action.deletePay')} Rekap ${activeZone} - ${name}`, `${MONTH_NAMES[month]} ${selYear}`, payDateClearPatch(activeZone, name, selYear, month));
         if (ok) {
           showToast(`${name} ${MONTH_NAMES[month]} ${t('common.deleted')}`, 'err');
           close();

@@ -17,7 +17,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { useShallow } from 'zustand/react/shallow';
 import { MONTHS, MONTHS_EN, getYears } from '@/lib/constants';
 import { getPay, isFree, rp, resolveEntryCardPeriod, resolveDisplayStatus, getMonthStatus, isNotApplicable } from '@/lib/helpers';
-import { resolvePayDate, setPayDate, payDatePatch, applyPayDatePatch, readPayDate, restorePayDate, type PayDatePatch } from '@/lib/payDate';
+import { resolvePayDate, setPayDate, payDatePatch, payDateClearPatch, payDateUndoPatch, applyPayDatePatch, readPayDate, restorePayDate, type PayDatePatch } from '@/lib/payDate';
 import { saveDB, persistPaymentGranular } from '@/lib/db';
 import { selectiveRollback } from '@/lib/rollback';
 import { logger } from '@/lib/logger';
@@ -310,17 +310,22 @@ export default function MemberCard({ name, index, batchMode = false, batchSelect
         k, null,
         `[DEL] ${tLog('log.action.deletePay')} ${activeZone} - ${name}`,
         `${MONTH_NAMES[cardMonth]} ${cardYear}: ${tLog('log.detail.deleted')}`,
+        // v11.11.4: hapus pembayaran = hapus juga tanggal bayarnya (update() atomik yang sama)
+        payDateClearPatch(activeZone, name, cardYear, cardMonth),
       );
       if (ok) showToast(`${name} ${t('common.deleted')}`, 'err');
     } else {
       const amt = +rawVal;
       if (isNaN(amt)) { setAmtErr(true); showToast(t('entry.invalidNominal'), 'err'); return; }
+      // REDESAIN T12 (F4): mode otomatis = tanggal LOKAL hari ini ikut tercatat; mode manual = kolom "Tgl Bayar" di bawah.
+      const wrote    = payDatePatch(activeZone, name, cardYear, cardMonth, resolvePayDate(settings?.autoDate));
+      // v11.11.4: tanggal lama dibaca SEBELUM menulis, supaya Urungkan bisa mengembalikannya (atau menghapusnya)
+      const undoDate = payDateUndoPatch(wrote, prevVal !== null, wrote ? readPayDate(useAppStore.getState().appData, wrote) : undefined);
       const ok = await persistPaymentOnly(
         k, amt,
         `[PAY] ${tLog('log.action.pay')} ${activeZone} - ${name}`,
         `${MONTH_NAMES[cardMonth]} ${cardYear}: ${amt === 0 ? t('rekap.accumulation') : rp(amt)}`,
-        // REDESAIN T12 (F4): mode otomatis = tanggal LOKAL hari ini ikut tercatat; mode manual = kolom "Tgl Bayar" di bawah.
-        payDatePatch(activeZone, name, cardYear, cardMonth, resolvePayDate(settings?.autoDate)),
+        wrote,
       );
       if (ok) {
         // UX: undo selama 4 detik
@@ -330,7 +335,7 @@ export default function MemberCard({ name, index, batchMode = false, batchSelect
         // terhadap staleness tanpa perlu getState() manual — lihat penjelasan lengkap di
         // doQuickPay untuk kenapa closure staleness ini penting.
         showToastUndo(undoMsg, async () => {
-          await persistPaymentOnly(k, prevVal, `[UNDO] ${tLog('log.action.undo')} ${name}`, tLog('log.detail.cancelledByUser'));
+          await persistPaymentOnly(k, prevVal, `[UNDO] ${tLog('log.action.undo')} ${name}`, tLog('log.detail.cancelledByUser'), undoDate);
           showToast(`${name} ${t('entry.cancelled')}`, 'info');
         });
       }
@@ -342,10 +347,15 @@ export default function MemberCard({ name, index, batchMode = false, batchSelect
     const k         = `${activeZone}__${name}__${cardYear}__${cardMonth}`;
     const prevVal   = entryVal; // simpan untuk undo
     // REDESAIN T12 (F4): tanggal bayar lewat SATU helper (lib/payDate.ts) — otomatis = tanggal LOKAL, bukan UTC.
+    const resolvedDate = resolvePayDate(settings?.autoDate);
     const newData = setPayDate(
       { ...appData, payments: { ...appData.payments, [k]: amt } },
-      activeZone, name, cardYear, cardMonth, resolvePayDate(settings?.autoDate),
+      activeZone, name, cardYear, cardMonth, resolvedDate,
     );
+    // v11.11.4: Urungkan / rollback gagal-simpan ikut mengembalikan tanggal bayar (hapus bila pembayarannya dulu tidak ada;
+    // pulihkan tanggal lama bila ada). Tanpa tanggal yang ditulis (mode manual) → tanggal yang ada tidak disentuh.
+    const wrote    = payDatePatch(activeZone, name, cardYear, cardMonth, resolvedDate);
+    const undoDate = payDateUndoPatch(wrote, prevVal !== null, wrote ? readPayDate(appData, wrote) : undefined);
     // FIX 8: Optimistic UI — update state + toast LANGSUNG, Firebase async di background
     setAppData(newData);
     setExpandedCard(null);
@@ -365,7 +375,7 @@ export default function MemberCard({ name, index, batchMode = false, batchSelect
       const revert = { ...latest, payments: { ...latest.payments } };
       if (prevVal === null) delete revert.payments[k];
       else revert.payments[k] = prevVal;
-      await persist(revert, `[UNDO] ${tLog('log.action.undo')} ${name}`, tLog('log.detail.cancelledByUser'));
+      await persist(applyPayDatePatch(revert, undoDate), `[UNDO] ${tLog('log.action.undo')} ${name}`, tLog('log.detail.cancelledByUser'));
       showToast(`${name} ${t('entry.cancelled')}`, 'info');
     });
     // Firebase write di background
@@ -387,7 +397,7 @@ export default function MemberCard({ name, index, batchMode = false, batchSelect
          const rolledBack = { ...latest, payments: { ...latest.payments } };
          if (prevVal === null) delete rolledBack.payments[k];
          else rolledBack.payments[k] = prevVal;
-         setAppData(rolledBack);
+         setAppData(applyPayDatePatch(rolledBack, undoDate));
          showToast(t('common.saveFailed'), 'err');
        });
     }
@@ -425,6 +435,7 @@ export default function MemberCard({ name, index, batchMode = false, batchSelect
           k, null,
           `[DEL] ${tLog('log.action.deletePay')} ${activeZone} - ${name}`,
           `${MONTH_NAMES[cardMonth]} ${cardYear}: ${tLog('log.detail.deleted')}`,
+          payDateClearPatch(activeZone, name, cardYear, cardMonth),   // v11.11.4: tanggal bayar ikut dihapus
         );
         if (ok) showToast(`${name} ${t('common.deleted')}`, 'err');
       },

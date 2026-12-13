@@ -57,17 +57,44 @@ export function setPayDates(
   return { ...data, memberInfo };
 }
 
-/** Bentuk jalur tulis granular (memberInfo/{infoKey}/{dateKey}) untuk satu pembayaran, atau undefined bila tak ada tanggal. */
-export interface PayDatePatch { infoKey: string; dateKey: string; date: string }
+/**
+ * Bentuk jalur tulis granular (memberInfo/{infoKey}/{dateKey}) untuk satu pembayaran, atau undefined bila tak ada tanggal.
+ * `date: null` = HAPUS kunci tanggal itu (di Firebase nilai null pada update() = hapus); dipakai saat pembayaran dihapus
+ * atau dibatalkan supaya tanggal bayar tidak tersisa. Hanya SATU kunci yang disentuh (bukan seluruh memberInfo member).
+ */
+export interface PayDatePatch { infoKey: string; dateKey: string; date: string | null }
 export function payDatePatch(zone: string, name: string, year: number, month: number, date: string | null): PayDatePatch | undefined {
   return date ? { infoKey: `${zone}__${name}`, dateKey: payDateKey(year, month), date } : undefined;
 }
 
-/** Terapkan patch tanggal granular ke salinan data (pasangan lokal dari jalur tulis granular). undefined → data apa adanya. */
+/** Patch yang MENGHAPUS tanggal bayar satu member/bulan (dipasangkan dengan penghapusan payments/{key}). */
+export function payDateClearPatch(zone: string, name: string, year: number, month: number): PayDatePatch {
+  return { infoKey: `${zone}__${name}`, dateKey: payDateKey(year, month), date: null };
+}
+
+/**
+ * Patch pembatalan (Urungkan) untuk pembayaran yang baru ditulis dengan patch `wrote`:
+ *  • tidak ada tanggal yang ditulis → undefined (tanggal yang ada, mis. diisi pengguna lebih dulu, tidak disentuh)
+ *  • sebelumnya TIDAK ada pembayaran → hapus tanggal (pembayarannya ikut hilang)
+ *  • sebelumnya sudah ada pembayaran → kembalikan tanggal lama (atau hapus bila dulu tanpa tanggal)
+ */
+export function payDateUndoPatch(wrote: PayDatePatch | undefined, hadPayment: boolean, prevDate: string | undefined): PayDatePatch | undefined {
+  if (!wrote) return undefined;
+  return { infoKey: wrote.infoKey, dateKey: wrote.dateKey, date: hadPayment && prevDate ? prevDate : null };
+}
+
+/** Terapkan patch tanggal granular ke salinan data (pasangan lokal dari jalur tulis granular). undefined → data apa adanya; date null → kunci dihapus. */
 export function applyPayDatePatch(data: AppData, p: PayDatePatch | undefined): AppData {
   if (!p) return data;
   const memberInfo = { ...(data.memberInfo || {}) };
-  memberInfo[p.infoKey] = { ...(memberInfo[p.infoKey] || {}), [p.dateKey]: p.date };
+  if (p.date === null) {
+    if (!memberInfo[p.infoKey] || !(p.dateKey in memberInfo[p.infoKey])) return data;   // tidak ada yang dihapus
+    const info = { ...memberInfo[p.infoKey] };
+    delete info[p.dateKey];
+    memberInfo[p.infoKey] = info;
+  } else {
+    memberInfo[p.infoKey] = { ...(memberInfo[p.infoKey] || {}), [p.dateKey]: p.date };
+  }
   return { ...data, memberInfo };
 }
 

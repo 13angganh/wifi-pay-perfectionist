@@ -57,3 +57,22 @@
 :root .wp-logo--bare img { object-fit: contain; }
 :root .wp-logo--s { width: 34px; height: 29px; align-self: center; }
 :root .wp-logo--m { width: 40px; height: 34px; align-self: center; }
+
+/* ══ FASE 2 ══ */
+/* Angka & penghitung: Inter tabular (bukan monospace); mono hanya untuk ID/IP */
+:root .wp-kpi__v { font-family: var(--font-sans), system-ui, sans-serif; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+:root .wp-sg button .wp-sg__c, :root .wp-fchip i, :root .wp-gh__cn { font-family: var(--font-sans), sans-serif; font-variant-numeric: tabular-nums; }
+:root .wp-gin--nm, :root .wp-nomw { font-family: var(--font-sans), sans-serif; font-variant-numeric: tabular-nums; }
+
+/* Header: lebih ramping + status kunci jadi teks kecil tanpa kotak */
+:root #header { padding: 8px var(--sp-3) 7px; gap: 6px; }
+:root #header .hdr-brand > div > span { display: none; }
+:root .hdr-lock-status { font-size: var(--fs-label); letter-spacing: .02em; }
+:root .hdr-lock-status svg { display: none; }
+
+/* Bottom nav: penanda aktif berupa garis emas/aksen di atas ikon */
+:root .nb { position: relative; }
+:root .nb.on::before { content: ''; position: absolute; top: 0; left: 28%; right: 28%; height: 2px; border-radius: 0 0 2px 2px; background: var(--accent); }
+
+/* Kartu daftar: jarak napas yang konsisten */
+:root .wp-card--p1 { padding: 12px 14px; }

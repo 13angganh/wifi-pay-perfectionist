@@ -35,6 +35,8 @@
 .amt { font-size: var(--fs-body); font-weight: 600; }
 .ab { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 var(--sp-2); border-radius: var(--r-full); font-size: var(--fs-label); font-weight: var(--fw-strong); color: var(--ac); background: color-mix(in srgb, var(--ac) 14%, transparent); white-space: nowrap; }
 .hist { display: flex; flex-wrap: wrap; gap: 5px; }
+/* Fase 2: riwayat bulan menunggak = teks tenang bergaris tipis (merah hanya untuk jumlah & tingkat) */
+.hist :global(.wp-badge--belum) { background: transparent; color: var(--txt2); box-shadow: inset 0 0 0 1px var(--border); font-weight: 500; }
 
 .actions { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
 .wa { color: var(--c-lunas); border-color: color-mix(in srgb, var(--c-lunas) 35%, transparent); background: color-mix(in srgb, var(--c-lunas) 10%, transparent); }

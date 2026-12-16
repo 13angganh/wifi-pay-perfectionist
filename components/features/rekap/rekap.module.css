@@ -26,7 +26,7 @@
    native di ujung tabel yang tampak bergetar bersama sel sticky. touch-action: pan-x pan-y = tanpa zoom cubit/ketuk-ganda di tabel. */
 .rwc { overscroll-behavior: none; touch-action: pan-x pan-y; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: auto; max-height: min(56vh, 520px); background: var(--card); box-shadow: var(--shadow-sm); flex-shrink: 0; }
 .rt { border-collapse: separate; border-spacing: 0; width: 100%; min-width: max-content; font-size: var(--fs-caption); }
-.rt th, .rt td { padding: 9px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border2); font-family: var(--font-mono), monospace; font-variant-numeric: tabular-nums; }
+.rt th, .rt td { padding: 9px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border2); font-family: var(--font-sans), sans-serif; font-weight: 500; font-variant-numeric: tabular-nums; }
 .rt thead th { position: sticky; top: 0; z-index: 4; background: var(--bg3); color: var(--txt3); font: var(--fw-strong) var(--fs-label) var(--font-sans), sans-serif; text-transform: uppercase; letter-spacing: .04em; text-align: center; }
 .rt .stk { position: sticky; z-index: 3; background: var(--card); text-align: left; }
 .rt thead .stk { z-index: 5; background: var(--bg3); }
@@ -37,7 +37,8 @@
 
 .rt .cell { position: relative; cursor: pointer; user-select: none; transition: background var(--t-fast), opacity var(--t-base); }
 .rt .cell:hover { background: var(--bg3); }
-.rt .cv, .rt .cz { color: var(--c-lunas); }
+.rt .cv { color: var(--txt2); }
+.rt .cz { color: var(--c-lunas); }
 .rt .cz { font-size: var(--fs-micro); text-align: center; }
 .rt .cf { color: var(--c-free); text-align: center; }
 .rt .cb { color: var(--c-belum); background: color-mix(in srgb, var(--c-belum) 7%, transparent); text-align: center; }

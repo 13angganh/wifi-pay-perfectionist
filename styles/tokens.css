@@ -42,7 +42,7 @@
   --txt : #FFFFFF;
   --txt2: #A1A8C1;
   --txt3: #6B7494;
-  --txt4: #4A5270;
+  --txt4: #636C8E;
   --txt5: #2D3452;
 
   --card : #131A2D;
@@ -66,7 +66,7 @@
   --fs-label  : 11px;
   --fs-micro  : 10px;
 
-  --fw-title : 800;
+  --fw-title : 700;
   --fw-strong: 600;
   --fw-body  : 500;
 
@@ -199,10 +199,10 @@ body.gold {
   --c-info : #3B82F6;
 
   /* Teks — putih gading hangat */
-  --txt : #F5EAD6;
-  --txt2: #C4AA80;
-  --txt3: #8A7055;
-  --txt4: #5A4830;
+  --txt : #F6EBD4;
+  --txt2: #CDB790;
+  --txt3: #A8926F;
+  --txt4: #7A6748;
   --txt5: #2E2218;
 
   --card : #141008;

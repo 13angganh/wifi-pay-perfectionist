@@ -12,7 +12,7 @@
 .head { display: flex; flex-direction: column; gap: var(--sp-h); }
 /* v11.11.0: sapaan dua baris (judul menurut waktu + satu baris konteks); boleh membungkus agar kalimat panjang tidak terpotong */
 .greet { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.greetTitle { font-size: var(--fs-display); line-height: 1.25; display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.greetTitle { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: 23px; letter-spacing: -.005em; line-height: 1.15; display: flex; align-items: flex-start; gap: var(--sp-2); min-width: 0; }
 .greetTitle > span { min-width: 0; overflow-wrap: anywhere; }
 .greetLine { color: var(--txt2); line-height: 1.45; }
 .period { display: flex; align-items: center; gap: var(--sp-2); }

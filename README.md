@@ -1,6 +1,19 @@
-# WiFi Pay Next — Update v11.11.4
+# WiFi Pay Next — Update v11.11.5
 
 > Redesain UI/UX menyeluruh (tahap T6–T11): tampilan baru dengan 3 tema (Terang/Gelap/Emas), Mode Navigasi (Bottom/Sidebar), Posisi Toast, Pusat Notifikasi, dan layar Log, Operasional, Pengaturan versi baru. **Logika bisnis zip v11.7.1 dipertahankan**; perubahan logika hanya yang disetujui user (Register Tambahan A1–A3 dan A27–A29, serta perbaikan zona kustom). Rincian lengkap per tahap: `docs/REDESAIN-MANIFEST.md`.
+
+## v11.11.5 — Logo monogram W dan penyegaran tampilan (Fase 1–4)
+
+Perubahan tampilan saja, atas keputusan pemilik (2026-12). Logika bisnis, struktur Firebase, format key, dan `database.rules.json` TIDAK berubah; tidak ada migrasi. Semua fitur dan data tetap. Seluruh lapisan CSS baru ada di `styles/luxe.css` (diimpor terakhir di `app/globals.css`); menghapus satu baris `@import` mengembalikan tampilan CSS lama.
+
+- **Logo:** monogram W emas di latar navy `#0B1020` untuk ikon PWA (192/512/maskable/apple-touch), favicon, splash, dan logo kecil di header/sidebar (`public/logo-mark.svg`, tanpa kotak). `manifest.json` `background_color` dan `theme_color` = `#0B1020`; service worker memasukkan `logo-mark.svg` ke precache.
+- **Tipografi:** nama merek dan sapaan memakai serif Cormorant Garamond (`--font-display`); nama merek tampil juga di HP sempit; angka memakai Inter tabular (bukan mono); bobot judul 800 → 700.
+- **Kontras:** teks sekunder tema Gelap-navy dan Emas dinaikkan; tema Emas memakai aksen emas konsisten.
+- **Header dan kartu:** header lebih ramping, kartu satu garis halus, ikon "tile" berupa chip lembut (bukan gradasi), penanda tab aktif di navigasi. Rekap Lunas tetap hijau dan Tunggakan tetap merah.
+- **Pengaturan:** ikon baris dan grup seragam satu nada aksen tema; status tetap lewat lencana.
+- **Teks dirapikan:** penjelasan umum yang sudah jelas dihapus dari tampilan (catatan periode, petunjuk grafik/geser/batch, deskripsi baris Pengaturan, tips Offline, deskripsi keadaan kosong, langkah onboarding tersisa 'Catat Pembayaran'); beberapa teks dipersingkat di `lib/locales/id.ts` dan `en.ts`.
+- Versi `APP_VERSION` dan `package.json` = 11.11.5.
+- **Test:** 89 file / 1372 test; `tsc` bersih.
 
 ## v11.11.4 — Tanggal bayar ikut terhapus saat pembayaran dihapus
 
@@ -1536,7 +1549,7 @@ v11.2 Next — Patch Perbaikan (Apr 2026)
 
 ---
 
-*WiFi Pay Next v11.11.4 · [@13angganh](https://github.com/13angganh)*
+*WiFi Pay Next v11.11.5 · [@13angganh](https://github.com/13angganh)*
 
 ---
 

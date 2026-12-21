@@ -21,7 +21,6 @@ import { Card } from '@/components/ui/Card';
 import { FilterChip } from '@/components/ui/Chip';
 import { IconTile } from '@/components/ui/IconTile';
 import { Input } from '@/components/ui/Input';
-import { Notice } from '@/components/ui/Notice';
 import { Segmented } from '@/components/ui/Segmented';
 import { Select } from '@/components/ui/Select';
 import { zoneChoices } from './settings.logic';

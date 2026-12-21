@@ -54,14 +54,6 @@ export default function OfflinePage() {
         .wp-offline-badge { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--accent); }
         .wp-offline-title { font-size: 22px; font-weight: 800; color: var(--txt); letter-spacing: -.02em; line-height: 1.2; margin-bottom: 8px; }
         .wp-offline-desc { font-size: 14px; color: var(--txt3); max-width: 300px; line-height: 1.6; margin: 0 auto; }
-        .wp-offline-card {
-          background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r-lg);
-          padding: 14px 18px; width: 100%; max-width: 310px; text-align: left;
-        }
-        .wp-offline-card-title { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--accent); margin-bottom: 10px; }
-        .wp-offline-tip { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--txt2); margin-bottom: 8px; }
-        .wp-offline-tip:last-child { margin-bottom: 0; }
-        .wp-offline-tip svg { flex-shrink: 0; color: var(--accent); }
         .wp-offline-btn {
           display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 180px; height: 48px; padding: 0 32px;
           background: var(--grad-a); border: 0; border-radius: 12px; color: var(--on-accent);

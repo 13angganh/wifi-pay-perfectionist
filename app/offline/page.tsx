@@ -3,7 +3,7 @@
 // app/offline/page.tsx — REDESAIN T6: tampilan baru (token CORE v3, Phosphor, tanpa emoji).
 // CSS SELF-CONTAINED (nilai token disalin di bawah): halaman ini bisa disajikan SW saat offline
 // sehingga tidak boleh bergantung pada globals.css yang mungkin tidak ter-cache.
-import { WifiSlash, WifiHigh, Airplane, ArrowClockwise } from '@phosphor-icons/react';
+import { WifiSlash } from '@phosphor-icons/react';
 import { APP_NAME, APP_VERSION_FULL } from '@/lib/constants';
 import { useT } from '@/hooks/useT';
 import ReloadButton from './ReloadButton';
@@ -86,13 +86,6 @@ export default function OfflinePage() {
         <div>
           <h1 className="wp-offline-title">{t('offline.title')}</h1>
           <p className="wp-offline-desc">{t('offline.desc')}</p>
-        </div>
-
-        <div className="wp-offline-card">
-          <div className="wp-offline-card-title">{t('offline.tipsTitle')}</div>
-          <div className="wp-offline-tip"><WifiHigh size={18} aria-hidden="true" /><span>{t('offline.tipWifi')}</span></div>
-          <div className="wp-offline-tip"><Airplane size={18} aria-hidden="true" /><span>{t('offline.tipAirplane')}</span></div>
-          <div className="wp-offline-tip"><ArrowClockwise size={18} aria-hidden="true" /><span>{t('offline.tipReload')}</span></div>
         </div>
 
         <ReloadButton label={t('offline.retry')} />

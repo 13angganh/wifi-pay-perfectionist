@@ -124,7 +124,6 @@ export default function SettingsPinSection() {
           <IconTile icon={on ? ShieldCheck : ShieldSlash} tone={on ? 'lunas' : 'slate'} />
           <div>
             <b>{t('settings.pin')}</b>
-            <div className={s.cap}>{on ? t('settings.pin.descActive') : t('settings.pin.descInactive')}</div>
           </div>
           <Badge variant={on ? 'lunas' : 'off'}>{on ? t('settings.pinStatus.active') : t('settings.pinStatus.inactive')}</Badge>
         </div>

@@ -81,13 +81,13 @@ describe('Beranda K1 — status dipisah', () => {
 
   it('ringkasan Aktif = Lunas + Belum + Gratis, dan jumlah Nonaktif/belum terdaftar', () => {
     render(<DashboardView />);
-    expect(screen.getByText('Aktif bulan ini 7 pelanggan · Nonaktif/belum terdaftar 1')).toBeInTheDocument();
+    expect(screen.getByText('7 pelanggan aktif · 1 nonaktif/belum terdaftar')).toBeInTheDocument();
   });
 
   it('Rasio Lunas = 3/(3+1) = 75% dengan catatan rumusnya', () => {
     render(<DashboardView />);
     expect(screen.getByText('Rasio Lunas').parentElement).toHaveTextContent('75%');
-    expect(screen.getByText('Lunas ÷ (Lunas + Belum). Gratis tidak dihitung.')).toBeInTheDocument();
+    expect(screen.getByText('Gratis tidak dihitung')).toBeInTheDocument();
   });
 
   it('kartu zona memakai penyebut Lunas + Belum dan menyebut Gratis terpisah', () => {
@@ -123,7 +123,7 @@ describe('Beranda K2 — Belum bayar bulan ini ≠ Tunggakan', () => {
   it('kartu Tunggakan Terbanyak menyebut jumlah pelanggan menunggak (3) dan catatan sama dengan halaman Tunggakan', () => {
     render(<DashboardView />);
     expect(screen.getByText('3 pelanggan menunggak')).toBeInTheDocument();
-    expect(screen.getByText(/Sama dengan halaman Tunggakan\. Termasuk pelanggan nonaktif/)).toBeInTheDocument();
+    expect(screen.getByText(/Termasuk pelanggan nonaktif yang masih menunggak/)).toBeInTheDocument();
   });
 });
 
@@ -131,9 +131,9 @@ describe('Beranda — bahasa Inggris', () => {
   beforeEach(() => setup('en'));
   it('label baru tersedia dalam English', () => {
     render(<DashboardView />);
-    expect(screen.getByText('Active this month 7 customers · Inactive/not yet registered 1')).toBeInTheDocument();
+    expect(screen.getByText('7 active customers · 1 inactive/not yet registered')).toBeInTheDocument();
     expect(screen.getByText('Unpaid this month')).toBeInTheDocument();
     expect(screen.getByText('3 customers in arrears')).toBeInTheDocument();
-    expect(screen.getByText('Paid ÷ (Paid + Unpaid). Free not counted.')).toBeInTheDocument();
+    expect(screen.getByText('Free not counted')).toBeInTheDocument();
   });
 });

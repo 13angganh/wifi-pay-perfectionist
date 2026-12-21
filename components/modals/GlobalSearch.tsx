@@ -101,9 +101,7 @@ export default function GlobalSearch({ open, onClose }: Props) {
         </div>
       </div>
 
-      {!q.trim() ? (
-        <EmptyState icon={MagnifyingGlass} title={t('globalsearch.hint')} size="sm" />
-      ) : results.length === 0 ? (
+      {!q.trim() ? null : results.length === 0 ? (
         <EmptyState icon={XCircle} title={t('common.noResult')} description={`${t('globalsearch.notFound')} "${q}"`} size="sm" />
       ) : (
         <ul className={s.list} aria-label={t('globalsearch.title')}>

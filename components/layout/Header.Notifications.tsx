@@ -58,7 +58,7 @@ export default function HeaderNotifications({ unreadCount = 0, children }: Props
             <IconButton icon={X} label={t('common.close')} size="sm" onClick={() => setOpen(false)} />
           </div>
           {(typeof children === 'function' ? children(() => setOpen(false)) : children) ?? (
-            <EmptyState size="sm" icon={BellSlash} title={t('notif.empty')} description={t('notif.emptyDesc')} />
+            <EmptyState size="sm" icon={BellSlash} title={t('notif.empty')} />
           )}
         </div>
       )}

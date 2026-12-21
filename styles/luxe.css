@@ -79,3 +79,14 @@
 
 /* Nama merek serif tampil juga di HP sempit (versi sudah dipindah ke Info Aplikasi, jadi muat) */
 @media (max-width: 400px) { :root #header .hdr-brand > div { display: block; } }
+
+/* ══ FASE 3 ══ */
+/* Nama merek serif di semua tempat: Login, Splash, PIN, Sidebar, Info Aplikasi */
+:root .auth-title, :root .splash__name, :root .sb-app-name, :root .wp-brand { font-family: var(--font-display), Georgia, serif; font-weight: 700; letter-spacing: .005em; }
+:root .auth-title { font-size: 34px; line-height: 1.1; margin-top: var(--sp-h); }
+:root .splash__name { font-size: 36px; line-height: 1.1; }
+:root .sb-app-name { font-size: 22px; line-height: 1; }
+:root .wp-brand { font-size: 24px; }
+:root .auth-ver, :root .splash__ver { font-size: var(--fs-label); letter-spacing: .06em; }
+/* Kartu login: satu garis halus, selaras dengan kartu di dalam aplikasi */
+:root .auth-card { box-shadow: var(--shadow-sm), var(--hl); border-radius: var(--r-xl); }

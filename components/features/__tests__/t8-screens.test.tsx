@@ -111,7 +111,7 @@ describe('RekapView (T8)', () => {
     render(<RekapView />);
     const u = userEvent.setup();
     await u.click(screen.getByRole('button', { name: /Pilih Banyak/ }));
-    expect(screen.getByText(/ketuk sel untuk pilih\/batal/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Pilih Semua/ })).toBeInTheDocument();
 
     await u.click(cell('ALFIN', 9));              // lunas → ditolak
     await u.click(cell('ANA', 9));                // gratis → ditolak
@@ -151,7 +151,7 @@ describe('RekapView (T8)', () => {
     fireEvent.pointerDown(c);
     act(() => { vi.advanceTimersByTime(500); });
     fireEvent.pointerUp(c);
-    expect(screen.queryByText(/ketuk sel untuk pilih\/batal/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Pilih Semua/ })).not.toBeInTheDocument();
     expect(screen.queryByTestId('rekap-batch-sheet')).not.toBeInTheDocument();
   });
 
@@ -326,7 +326,7 @@ describe('TunggakanView (T8)', () => {
     vi.stubGlobal('open', open);
     render(<TunggakanView />);
     const akbar = screen.getAllByTestId('tunggakan-card')[0];
-    expect(within(akbar).getByText(/Tarif belum diatur, memakai tarif bawaan/)).toBeInTheDocument();
+    expect(within(akbar).getByText(/tarif bawaan/)).toBeInTheDocument();
     await userEvent.setup().click(within(akbar).getByRole('button', { name: /Kirim WA/ }));
     expect(decodeURIComponent(open.mock.calls[0][0] as string)).toContain('300.000'); // 6 × 50 × 1000
   });

@@ -104,7 +104,6 @@ export default function SettingsEmailSection() {
               onChange={e => setNewEmail(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleUpdate()}
             />
-            <span className={s.capSm}>{t('emailSection.firebaseNote')}</span>
             <Button variant="primary" block loading={loading} disabled={!newEmail.trim()} onClick={handleUpdate}>
               {loading ? t('emailSection.sending') : <><PaperPlaneTilt aria-hidden="true" /> {t('emailSection.sendVerifyBtn')}</>}
             </Button>

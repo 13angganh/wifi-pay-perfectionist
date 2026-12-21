@@ -36,9 +36,9 @@ export default function SettingsAppSection({ section }: { section: AppSectionKey
           value={theme}
           onChange={mode => { setTheme(mode); showToast(t(`header.themeToast.${mode}`)); }}
           options={[
-            { value: 'light', title: t('settings.theme.light'), description: t('settings.theme.lightDesc'), icon: Sun },
-            { value: 'dark',  title: t('settings.theme.dark'),  description: t('settings.theme.darkDesc'),  icon: Moon },
-            { value: 'gold',  title: t('settings.theme.gold'),  description: t('settings.theme.goldDesc'),  icon: Crown, tone: 'gold' },
+            { value: 'light', title: t('settings.theme.light'),icon: Sun },
+            { value: 'dark',  title: t('settings.theme.dark'), icon: Moon },
+            { value: 'gold',  title: t('settings.theme.gold'), icon: Crown, tone: 'gold' },
           ]}
         />
       </Card>
@@ -92,7 +92,7 @@ export default function SettingsAppSection({ section }: { section: AppSectionKey
       <div className={s.ibh}>
         <AppLogo size="l" />
         <div>
-          <b className="wp-t-head">{APP_NAME}</b>
+          <b className="wp-t-head wp-brand">{APP_NAME}</b>
           <div className={s.cap}>{t('settings.version')} {APP_VERSION_FULL}</div>
         </div>
       </div>

@@ -126,7 +126,7 @@ export default function PinLock() {
   return (
     <PinScreen label={t('pin.enter')}>
       <AppLogo size="l" priority />
-      <b className="wp-t-head">{APP_NAME}</b>
+      <b className="wp-t-head wp-brand">{APP_NAME}</b>
       <span className="wp-t-label">{t('pin.enter')}</span>
 
       <PinDots filled={filled} shake={shake} label={`${filled}/6`} />

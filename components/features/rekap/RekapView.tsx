@@ -322,7 +322,6 @@ export default function RekapView() {
             onNameClick={onNameClick}
           />
         </div>
-        <div className={r.count}>{t('rekap.scrollHint')}</div>
         <div className={r.count}>
           {t('rekap.showing')} {pg.start + 1}–{pg.end} {t('rekap.of')} {filtered.length} {t('common.members')}
         </div>

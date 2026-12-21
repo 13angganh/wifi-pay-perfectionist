@@ -22,8 +22,8 @@ export function NavModePicker() {
       value={navMode}
       onChange={setNavMode}
       options={[
-        { value: 'bottom',  title: t('display.navBottom'),  description: t('display.navBottomDesc'),  icon: DeviceMobile  },
-        { value: 'sidebar', title: t('display.navSidebar'), description: t('display.navSidebarDesc'), icon: SidebarSimple },
+        { value: 'bottom',  title: t('display.navBottom'), icon: DeviceMobile  },
+        { value: 'sidebar', title: t('display.navSidebar'),icon: SidebarSimple },
       ]}
     />
   );
@@ -39,8 +39,8 @@ export function ToastPositionPicker() {
       value={toastPosition}
       onChange={setToastPosition}
       options={[
-        { value: 'top',    title: t('display.toastTop'),    description: t('display.toastTopDesc'),    icon: ArrowLineUp   },
-        { value: 'bottom', title: t('display.toastBottom'), description: t('display.toastBottomDesc'), icon: ArrowLineDown },
+        { value: 'top',    title: t('display.toastTop'),   icon: ArrowLineUp   },
+        { value: 'bottom', title: t('display.toastBottom'),icon: ArrowLineDown },
       ]}
     />
   );
@@ -56,7 +56,7 @@ export function TextSizePicker() {
       value={textSize}
       onChange={setTextSize}
       options={[
-        { value: 'normal', title: t('display.textNormal'), description: t('display.textNormalDesc'), icon: TextAa },
+        { value: 'normal', title: t('display.textNormal'),icon: TextAa },
         { value: 'large',  title: t('display.textLarge'),  description: t('display.textLargeDesc'),  icon: TextAa },
       ]}
     />

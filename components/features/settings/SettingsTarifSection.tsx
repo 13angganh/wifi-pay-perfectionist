@@ -151,7 +151,6 @@ export default function SettingsTarifSection({ section }: { section: 'export' | 
           {settings.quickAmounts.map(a => <FilterChip key={a} active aria-pressed="true" tabIndex={-1}>{a}</FilterChip>)}
         </div>
         <Button variant="primary" block onClick={saveAmounts}><Check aria-hidden="true" /> {t('settings.quickPaySave')}</Button>
-        <span className={s.capSm}>{t('settings.quickPayNote')}</span>
       </Card>
     );
   }
@@ -160,9 +159,9 @@ export default function SettingsTarifSection({ section }: { section: 'export' | 
     return (
       <>
         <ActionGrid>
-          <ActionCard icon={DownloadSimple} tone="blue" title={t('settings.jsonBackup')} description={t('settings.jsonBackupDesc')}
+          <ActionCard icon={DownloadSimple} tone="blue" title={t('settings.jsonBackup')}
             onClick={() => { doJSONBackup(appData); showToast(t('settings.jsonBackupDone')); }} />
-          <ActionCard icon={UploadSimple} tone="orange" title={t('settings.importData')} description={t('settings.importDataDesc')} onClick={triggerImport} />
+          <ActionCard icon={UploadSimple} tone="orange" title={t('settings.importData')} onClick={triggerImport} />
         </ActionGrid>
         <ImportInput />
         <Button variant={expOpen ? 'primary' : 'secondary'} block aria-expanded={expOpen} onClick={() => setExpOpen(v => !v)}>
@@ -213,7 +212,6 @@ export default function SettingsTarifSection({ section }: { section: 'export' | 
         <PeriodPicker monthNames={MONTH_NAMES} zones={sfFmt === 'pdf' ? zonesAll : zonesPlain} zone={sfZone} setZone={setSfZone}
           type={sfType} setType={setSfType} year={sfYear} setYear={setSfYear} month={sfMonth} setMonth={setSfMonth} />
         <Button variant="primary" block onClick={handleShareFile}><ShareNetwork aria-hidden="true" /> {t('settings.generateShare')}</Button>
-        <Notice tone="info">{t('settings.shareNote')}</Notice>
       </Card>
     </>
   );

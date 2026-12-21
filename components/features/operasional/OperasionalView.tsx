@@ -162,7 +162,7 @@ export default function OperasionalView() {
         <EmptyState icon={Warning} title={t('ops.loadErrorTitle')} description={t('ops.loadErrorDesc')} size="md"
           action={<Button variant="secondary" size="sm" onClick={() => window.location.reload()}>{t('common.retry')}</Button>} />
       ) : items.length === 0 ? (
-        <EmptyState icon={Receipt} title={t('ops.emptyTitle')} description={t('ops.emptyDesc')} size="md"
+        <EmptyState icon={Receipt} title={t('ops.emptyTitle')} size="md"
           action={<Button variant="primary" size="sm" onClick={() => { setLabelError(undefined); setSheet({ mode: 'add' }); }}>{t('ops.addItemBtn')}</Button>} />
       ) : (
         <div className={o.list} ref={menuRef}>

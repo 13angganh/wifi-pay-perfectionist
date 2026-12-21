@@ -43,8 +43,9 @@
 .bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .barOn i { opacity: 1; }
 .barDim i { opacity: .28; }
-/* baris keterangan batang terpilih / petunjuk ketuk (tinggi tetap agar kartu tidak melompat) */
+/* baris keterangan batang terpilih; kosong (tanpa petunjuk teks) = tidak memakan ruang */
 .trendRead { flex: 1 0 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 4px var(--sp-2); min-height: 28px; padding-top: var(--sp-2); border-top: 1px solid var(--border2); color: var(--txt2); }
+.trendRead:empty { min-height: 0; padding: 0; border: 0; }
 
 /* insight */
 .mini { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }

@@ -37,8 +37,7 @@
 
 .rt .cell { position: relative; cursor: pointer; user-select: none; transition: background var(--t-fast), opacity var(--t-base); }
 .rt .cell:hover { background: var(--bg3); }
-.rt .cv { color: var(--txt2); }
-.rt .cz { color: var(--c-lunas); }
+.rt .cv, .rt .cz { color: var(--c-lunas); }
 .rt .cz { font-size: var(--fs-micro); text-align: center; }
 .rt .cf { color: var(--c-free); text-align: center; }
 .rt .cb { color: var(--c-belum); background: color-mix(in srgb, var(--c-belum) 7%, transparent); text-align: center; }

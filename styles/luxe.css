@@ -76,3 +76,6 @@
 
 /* Kartu daftar: jarak napas yang konsisten */
 :root .wp-card--p1 { padding: 12px 14px; }
+
+/* Nama merek serif tampil juga di HP sempit (versi sudah dipindah ke Info Aplikasi, jadi muat) */
+@media (max-width: 400px) { :root #header .hdr-brand > div { display: block; } }

@@ -1,6 +1,15 @@
-# WiFi Pay Next — Update v11.11.5
+# WiFi Pay Next — Update v11.11.6
 
 > Redesain UI/UX menyeluruh (tahap T6–T11): tampilan baru dengan 3 tema (Terang/Gelap/Emas), Mode Navigasi (Bottom/Sidebar), Posisi Toast, Pusat Notifikasi, dan layar Log, Operasional, Pengaturan versi baru. **Logika bisnis zip v11.7.1 dipertahankan**; perubahan logika hanya yang disetujui user (Register Tambahan A1–A3 dan A27–A29, serta perbaikan zona kustom). Rincian lengkap per tahap: `docs/REDESAIN-MANIFEST.md`.
+
+## v11.11.6 — Pembaruan keamanan: Next.js 16.5.3 dan perbaikan kerentanan kritis `vite`
+
+Hanya dependensi; tidak ada perubahan kode aplikasi, logika, tampilan, struktur Firebase, atau `database.rules.json`. Tidak ada migrasi.
+
+- **Next.js 16.5.1 → 16.5.3 (stabil terbaru) dan `eslint-config-next` 16.5.1 → 16.5.3**, diperbarui bersama dan dipasang dengan versi persis.
+- **`npm audit fix`** (hanya `package-lock.json`, tanpa `--force`): `vite` 8.3.5 → 8.4.5 menutup advisori kritis GHSA-p4f5-76q4-ffq7 (server dev yang terekspos jaringan; `vite` hanya dipakai vitest sebagai devDependency, tidak ikut ke aplikasi produksi). **`npm audit` = 0 temuan** (sebelumnya 1 kritis).
+- Versi `APP_VERSION` dan `package.json` = 11.11.6.
+- **Test:** 89 file / 1372 test; `tsc`, `eslint .`, dan `next build` bersih.
 
 ## v11.11.5 — Logo monogram W dan penyegaran tampilan (Fase 1–4)
 
@@ -1549,7 +1558,7 @@ v11.2 Next — Patch Perbaikan (Apr 2026)
 
 ---
 
-*WiFi Pay Next v11.11.5 · [@13angganh](https://github.com/13angganh)*
+*WiFi Pay Next v11.11.6 · [@13angganh](https://github.com/13angganh)*
 
 ---
 

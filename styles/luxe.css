@@ -90,3 +90,7 @@
 :root .auth-ver, :root .splash__ver { font-size: var(--fs-label); letter-spacing: .06em; }
 /* Kartu login: satu garis halus, selaras dengan kartu di dalam aplikasi */
 :root .auth-card { box-shadow: var(--shadow-sm), var(--hl); border-radius: var(--r-xl); }
+
+/* ── Fase 4: Pengaturan — ikon satu nada (aksen tema), bukan pelangi. Status tetap lewat lencana ── */
+:root .wp-settings-root .wp-tile { background: var(--accentdim); color: var(--accent); }
+:root .wp-settings-root .wp-tile--slate { background: color-mix(in srgb, var(--txt) 9%, transparent); color: var(--txt2); }

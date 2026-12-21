@@ -89,7 +89,7 @@ export default function SettingsView() {
   );
 
   return (
-    <div className={s.root}>
+    <div className={`${s.root} wp-settings-root`}>
       <div className={s.groups}>
         {group('account', t('settings.group.account'), UserCircle, 'blue', 3,
           <RowGroup>

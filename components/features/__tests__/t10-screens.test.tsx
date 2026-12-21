@@ -538,15 +538,12 @@ describe('Import — ringkasan per zona dan pendaftaran zona kustom', () => {
 });
 
 describe('Panduan awal', () => {
-  it('tiga langkah, teks tanpa KRS/SLK tertanam, selesai menyimpan penanda', async () => {
+  it('satu langkah (Catat Pembayaran), teks tanpa KRS/SLK tertanam, selesai menyimpan penanda', async () => {
     setup();
     render(<OnboardingHint />);
     const u = userEvent.setup();
-    expect(screen.getByText('Navigasi')).toBeInTheDocument();
-    await u.click(btn('Lanjut'));
-    expect(screen.getByText(/tab zona di bilah atas/)).toBeInTheDocument();
+    expect(screen.getByText('Catat Pembayaran')).toBeInTheDocument();
     expect(screen.queryByText(/KRS atau SLK/)).not.toBeInTheDocument();
-    await u.click(btn('Lanjut'));
     await u.click(btn('Mengerti'));
     expect(localStorage.getItem('wifipay_onboarding_done')).toBe('1');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

@@ -89,11 +89,11 @@ export default function SettingsView() {
   );
 
   return (
-    <div className={s.root}>
+    <div className={`${s.root} wp-settings-root`}>
       <div className={s.groups}>
         {group('account', t('settings.group.account'), UserCircle, 'blue', 3,
           <RowGroup>
-            {row('name', IdentificationBadge, 'purple', { badge: userName || t('nameSection.notSet'), badgeTone: userName ? 'on' : 'off', description: t('settings.nameRowDesc') })}
+            {row('name', IdentificationBadge, 'purple', { badge: userName || t('nameSection.notSet'), badgeTone: userName ? 'on' : 'off' })}
             {row('email', Envelope, 'blue', { title: t('settings.group.accountMine'), description: titles.email })}
             {row('tenant', UserPlus, 'teal', { title: t('settings.group.accountTenant'), description: titles.tenant })}
           </RowGroup>)}
@@ -120,11 +120,11 @@ export default function SettingsView() {
 
         {group('appearance', t('settings.group.appearance'), Palette, 'orange', 5,
           <RowGroup>
-            <SettingsRow icon={Sun} tone="orange" title={titles.theme} description={t('settings.themeDesc')} badge={themeLabel} onOpen={() => setPage('theme')} />
-            {row('textsize', TextAa, 'teal', { badge: textSize === 'large' ? t('display.textLarge') : t('display.textNormal'), description: t('settings.textSizeDesc') })}
-            {row('nav', DeviceMobile, 'blue', { badge: navMode === 'sidebar' ? t('display.navSidebar') : t('display.navBottom'), description: t('settings.navModeDesc') })}
-            {row('toast', AlignTopSimple, 'purple', { badge: toastPosition === 'bottom' ? t('display.toastBottom') : t('display.toastTop'), description: t('settings.toastPosDesc') })}
-            <SettingsRow icon={Translate} tone="teal" title={titles.lang} description={t('settings.languageDesc')} badge={settings.language === 'en' ? t('settings.languageBadgeEn') : t('settings.languageBadgeId')} onOpen={() => setPage('lang')} />
+            <SettingsRow icon={Sun} tone="orange" title={titles.theme} badge={themeLabel} onOpen={() => setPage('theme')} />
+            {row('textsize', TextAa, 'teal', { badge: textSize === 'large' ? t('display.textLarge') : t('display.textNormal') })}
+            {row('nav', DeviceMobile, 'blue', { badge: navMode === 'sidebar' ? t('display.navSidebar') : t('display.navBottom') })}
+            {row('toast', AlignTopSimple, 'purple', { badge: toastPosition === 'bottom' ? t('display.toastBottom') : t('display.toastTop') })}
+            <SettingsRow icon={Translate} tone="teal" title={titles.lang} badge={settings.language === 'en' ? t('settings.languageBadgeEn') : t('settings.languageBadgeId')} onOpen={() => setPage('lang')} />
           </RowGroup>)}
 
         {group('info', t('settings.appInfo'), Info, 'slate', undefined, <SettingsAppSection section="info" />)}

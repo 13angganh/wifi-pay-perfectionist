@@ -45,7 +45,7 @@ export function StatTiles({ d }: { d: VM }) {
       </div>
       {/* K1: tiap pelanggan masuk tepat satu kelompok; Aktif = Lunas + Belum + Gratis */}
       <div className="wp-t-micro" style={{ marginTop: 6 }}>
-        {fillText(t('dashboard.activeSummary'), { active: d.totalMembers, na: d.totalNA })}
+        {fillText(t(d.totalNA > 0 ? 'dashboard.activeSummary' : 'dashboard.activeOnly'), { active: d.totalMembers, na: d.totalNA })}
       </div>
     </div>
   );
@@ -119,9 +119,7 @@ export function IncomeCard({ d }: { d: VM }) {
             <span className="wp-num">{rp(picked.total)}</span>
             {pickedPct !== null && <DeltaPct value={pickedPct} />}
           </>
-        ) : (
-          <span className="wp-t-micro">{t('dashboard.trendHint')}</span>
-        )}
+        ) : null}
       </div>
     </Card>
   );

@@ -3,7 +3,7 @@
 // app/offline/page.tsx — REDESAIN T6: tampilan baru (token CORE v3, Phosphor, tanpa emoji).
 // CSS SELF-CONTAINED (nilai token disalin di bawah): halaman ini bisa disajikan SW saat offline
 // sehingga tidak boleh bergantung pada globals.css yang mungkin tidak ter-cache.
-import { WifiSlash, WifiHigh, Airplane, ArrowClockwise } from '@phosphor-icons/react';
+import { WifiSlash } from '@phosphor-icons/react';
 import { APP_NAME, APP_VERSION_FULL } from '@/lib/constants';
 import { useT } from '@/hooks/useT';
 import ReloadButton from './ReloadButton';
@@ -54,14 +54,6 @@ export default function OfflinePage() {
         .wp-offline-badge { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--accent); }
         .wp-offline-title { font-size: 22px; font-weight: 800; color: var(--txt); letter-spacing: -.02em; line-height: 1.2; margin-bottom: 8px; }
         .wp-offline-desc { font-size: 14px; color: var(--txt3); max-width: 300px; line-height: 1.6; margin: 0 auto; }
-        .wp-offline-card {
-          background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r-lg);
-          padding: 14px 18px; width: 100%; max-width: 310px; text-align: left;
-        }
-        .wp-offline-card-title { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--accent); margin-bottom: 10px; }
-        .wp-offline-tip { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--txt2); margin-bottom: 8px; }
-        .wp-offline-tip:last-child { margin-bottom: 0; }
-        .wp-offline-tip svg { flex-shrink: 0; color: var(--accent); }
         .wp-offline-btn {
           display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 180px; height: 48px; padding: 0 32px;
           background: var(--grad-a); border: 0; border-radius: 12px; color: var(--on-accent);
@@ -86,13 +78,6 @@ export default function OfflinePage() {
         <div>
           <h1 className="wp-offline-title">{t('offline.title')}</h1>
           <p className="wp-offline-desc">{t('offline.desc')}</p>
-        </div>
-
-        <div className="wp-offline-card">
-          <div className="wp-offline-card-title">{t('offline.tipsTitle')}</div>
-          <div className="wp-offline-tip"><WifiHigh size={18} aria-hidden="true" /><span>{t('offline.tipWifi')}</span></div>
-          <div className="wp-offline-tip"><Airplane size={18} aria-hidden="true" /><span>{t('offline.tipAirplane')}</span></div>
-          <div className="wp-offline-tip"><ArrowClockwise size={18} aria-hidden="true" /><span>{t('offline.tipReload')}</span></div>
         </div>
 
         <ReloadButton label={t('offline.retry')} />

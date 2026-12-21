@@ -41,7 +41,6 @@ describe('T13-05 Ukuran Teks', () => {
   it('pemilih Ukuran Teks: bawaan Normal; memilih Besar mengganti nilai dan menyimpannya di perangkat', async () => {
     render(<TextSizePicker />);
     const u = userEvent.setup();
-    expect(screen.getByText('Ukuran standar (bawaan)')).toBeInTheDocument();
     await u.click(screen.getByText('Besar'));
     expect(useAppStore.getState().textSize).toBe('large');
     expect(localStorage.getItem('wp_text_size')).toBe('large');

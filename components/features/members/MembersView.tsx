@@ -234,7 +234,7 @@ export default function MembersView() {
     }
     if (mems.length === 0) {
       return (
-        <EmptyState icon={UsersThree} title={t('members.empty')} description={t('members.emptyDesc')} size="md"
+        <EmptyState icon={UsersThree} title={t('members.empty')} size="md"
           action={!membersLocked ? <Button variant="primary" size="sm" onClick={() => openForm({ mode: 'add' })}><UserPlus aria-hidden="true" /> {t('members.add')}</Button> : undefined} />
       );
     }

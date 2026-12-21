@@ -70,7 +70,7 @@ describe('v11.10.2 #6 — grafik pendapatan Beranda bisa diketuk', () => {
     const bars = Array.from(group.querySelectorAll('button'));
     expect(bars).toHaveLength(6);
     const readout = group.nextElementSibling as HTMLElement;
-    expect(readout).toHaveTextContent('Ketuk batang untuk melihat pendapatan tiap bulan');
+    expect(readout).toBeEmptyDOMElement();                  // tanpa petunjuk teks sebelum ada batang dipilih
 
     const last = bars[5];
     expect(last).toHaveAttribute('aria-pressed', 'false');
@@ -79,7 +79,6 @@ describe('v11.10.2 #6 — grafik pendapatan Beranda bisa diketuk', () => {
     expect(readout).toHaveTextContent('Okt 2026');
     expect(readout).toHaveTextContent('Rp 180.000');        // 100 (KRS) + 80 (SLK)
     expect(readout).toHaveTextContent('+80%');              // vs batang sebelumnya (Rp 100.000)
-    expect(readout).not.toHaveTextContent('Ketuk batang');
 
     // batang bulan sebelumnya (hanya KRS ADIT 100); batang sebelumnya lagi kosong → tanpa persen
     await userEvent.click(bars[4]);
@@ -90,7 +89,7 @@ describe('v11.10.2 #6 — grafik pendapatan Beranda bisa diketuk', () => {
 
     await userEvent.click(bars[4]);                         // ketuk lagi = tutup
     expect(bars[4]).toHaveAttribute('aria-pressed', 'false');
-    expect(readout).toHaveTextContent('Ketuk batang');
+    expect(readout).toBeEmptyDOMElement();
   });
 
   it('batang punya label aksesibel "Bln Tahun: Rp ..."', () => {

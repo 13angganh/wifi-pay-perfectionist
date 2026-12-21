@@ -112,9 +112,6 @@ const en: Record<string, string> = {
   'settings.theme.light'     : 'Light',
   'settings.theme.dark'      : 'Dark',
   'settings.theme.gold'      : 'Gold',
-  'settings.theme.lightDesc' : 'Bright display, great for daytime use',
-  'settings.theme.darkDesc'  : 'Dark display, easy on the eyes',
-  'settings.theme.goldDesc'  : 'Elegant display with premium gold accents',
   'settings.export'          : 'Export & Import Data',
   'settings.autoDate'        : 'Auto Date',
   'settings.quickPay'        : 'Quick Pay Amount',
@@ -195,7 +192,6 @@ const en: Record<string, string> = {
   'dashboard.waSummary'  : 'WA Summary',
   'dashboard.sendWA'     : 'Send Summary',
   'dashboard.inputPay'   : 'Input Payment',
-  'dashboard.periodNote' : 'Period follows selector above',
 
   // Common tambahan
   'common.members'    : 'customers',
@@ -252,7 +248,6 @@ const en: Record<string, string> = {
   'members.updated'        : 'updated successfully!',
   'members.deleted'        : 'deleted',
   'members.restored'       : 'restored successfully!',
-  'members.emptyDesc'      : 'Add a new customer above',
   'members.recycleBinEmpty': 'Recycle Bin Empty',
   'members.recycleBinDesc' : 'No deleted customers',
   'members.saveChanges'    : 'Save Changes',
@@ -297,7 +292,7 @@ const en: Record<string, string> = {
 
   // Settings Auto-lock
   'settings.autoLock'           : 'AUTO-LOCK PIN',
-  'settings.autoLockDesc'       : 'Auto-lock screen when idle. Firebase stays active.',
+  'settings.autoLockDesc'       : 'Auto-lock when idle',
   'settings.timeout.never'      : 'Never',
   'settings.timeout.5m'         : '5 minutes',
   'settings.timeout.10m'        : '10 minutes',
@@ -324,10 +319,9 @@ const en: Record<string, string> = {
   'settings.autoDate.noteManual' : 'Date is not auto-filled — useful when entering late.',
 
   // Settings Quick Pay
-  'settings.quickPayDesc'  : 'Quick pay amount for customers without a custom rate.',
+  'settings.quickPayDesc'  : 'For customers without a custom rate. Per-customer rate: Customers → Edit.',
   'settings.quickPayLabel' : 'AMOUNT (×1000) — separate with commas',
   'settings.quickPaySave'  : 'Save Default Amount',
-  'settings.quickPayNote'  : 'Per-customer rate is set in Customers → Edit → Rate.',
 
   // Common deleted
   'common.deleted' : 'deleted',
@@ -359,9 +353,7 @@ const en: Record<string, string> = {
 
   // Settings JSON Backup
   'settings.jsonBackup'          : 'JSON Backup',
-  'settings.jsonBackupDesc'      : 'Direct download',
   'settings.importData'          : 'Import Data',
-  'settings.importDataDesc'      : 'From JSON file',
   'settings.jsonBackupDone'      : 'JSON backup downloaded',
 
   // Settings Share
@@ -429,9 +421,9 @@ const en: Record<string, string> = {
   'settings.ip.convertButton'    : 'Convert IP',
   'settings.ip.convertYes'       : 'Convert',
   'settings.ip.confirmNote'      : 'Only customers in the selected zone whose IP contains this value will be changed.',
-  'settings.ip.note'             : 'This converts (find & replace) text in the IP/Router Link field for every customer in the selected zone. Works on any octet or text portion — not limited to a fixed pattern.',
+  'settings.ip.note'             : 'Find and replace text in the IP/Router Link field of every customer in the selected zone.',
   // v11.5.1: hint tarif default di Tunggakan
-  'tunggakan.tarifDefaultHint'   : 'Rate not set, using default',
+  'tunggakan.tarifDefaultHint'   : 'default rate',
 
   // RekapView
   'rekap.dateLocked'             : 'Data locked!',
@@ -440,7 +432,6 @@ const en: Record<string, string> = {
   'rekap.dataLocked'             : 'Data locked',
   'rekap.allLocked'              : 'All customers locked',
   'rekap.batchSuccess'           : 'customers marked as paid',
-  'rekap.scrollHint'             : '← scroll right to see all months →',
   'rekap.deletePayment'          : 'Delete payment',
   'rekap.batchSelected'          : 'Customers Selected',
   'rekap.page'                   : 'Page',
@@ -490,13 +481,11 @@ const en: Record<string, string> = {
   'grafik.proj': 'proj.',
   'grafik.noDataTitle': 'No Chart Data Yet',
   'grafik.noDataDesc': 'Add customers and payment data to see statistics charts.',
-  'rekap.batchHint': 'tap cell to select/deselect',
 
 
   // ─── Session 4 keys ───
   'globalsearch.placeholder': 'Search customer name...',
   'globalsearch.title': 'Search Customers',
-  'globalsearch.hint': 'Type a customer name to search across all zones',
   'globalsearch.notFound': 'No customer found with name',
   'riwayat.monthsPaid': 'months paid',
   'riwayat.noHistory': 'No payment history for',
@@ -568,7 +557,7 @@ const en: Record<string, string> = {
   'biometric.testBtn':            'Test Biometrics',
   'biometric.reregisterBtn':      'Re-register',
   'biometric.disableBtn':         'Disable Biometrics',
-  'biometric.privacyNote':        'Biometric data is not sent to the server — verification happens directly on your device via the standard browser API (WebAuthn).',
+  'biometric.privacyNote':        'Biometric data is not sent to the server; verification happens on your device.',
 
   // v11.5.12: SettingsEmailSection — previously never internationalized at all
   'emailSection.enterNew':        'Enter a new email',
@@ -579,7 +568,6 @@ const en: Record<string, string> = {
   'emailSection.currentLabel':    'Current:',
   'emailSection.verifySentDesc':  'Verification email sent. Check your inbox and click the link to confirm the change.',
   'emailSection.newEmailLabel':   'NEW EMAIL',
-  'emailSection.firebaseNote':    'Firebase will send a verification email to the new address. The old email stays active until you click the confirmation link in your inbox.',
   'emailSection.sending':         'Sending...',
   'emailSection.sendVerifyBtn':   'Send Verification Email',
   'emailSection.forgotPassword':  'Forgot password? Send a reset link to your active email.',
@@ -604,7 +592,6 @@ const en: Record<string, string> = {
   // v11.5.12: Remaining small findings from the comprehensive audit
   'sidebar.accountAria':   'Open account settings',
   'settings.nameSectionTitle': 'Display Name',
-  'settings.nameRowDesc': 'Used in the Dashboard greeting and avatar',
   'nameSection.currentLabel': 'Current:',
   'nameSection.notSet': 'Not set',
   'nameSection.inputLabel': 'Name to display',
@@ -665,7 +652,6 @@ const en: Record<string, string> = {
   'header.themeToast.gold': 'Gold mode',
   'notif.title': 'Notifications',
   'notif.empty': 'No notifications yet',
-  'notif.emptyDesc': 'Recent activity will appear here.',
   'nav.more': 'More',
   'nav.main': 'Main navigation',
   'nav.sidebarAria': 'Main navigation menu',
@@ -681,21 +667,13 @@ const en: Record<string, string> = {
   'login.resetSending': 'Sending...',
   'offline.title': 'No Internet Access',
   'offline.desc': 'WiFi Pay needs an internet connection to access your data. Turn on WiFi or mobile data, then try again.',
-  'offline.tipsTitle': 'WHAT YOU CAN DO',
-  'offline.tipWifi': 'Turn on WiFi or mobile data',
-  'offline.tipAirplane': 'Make sure airplane mode is off',
-  'offline.tipReload': 'Reload once the internet is back',
   'offline.retry': 'Try Again',
   'display.navMode': 'Navigation Mode',
   'display.navBottom': 'Bottom Navigation',
-  'display.navBottomDesc': 'Quick and comfortable one-handed use on a phone',
   'display.navSidebar': 'Sidebar',
-  'display.navSidebarDesc': 'Compact and suited to larger screens',
   'display.toastPos': 'Toast Position',
   'display.toastTop': 'Top',
-  'display.toastTopDesc': 'Appears below the header',
   'display.toastBottom': 'Bottom',
-  'display.toastBottomDesc': 'Appears above the bottom navigation',
 
   // ── REDESAIN T7: Dashboard + Entry ──
   'dashboard.recentActivity': 'Recent Activity',
@@ -704,7 +682,6 @@ const en: Record<string, string> = {
   'dashboard.noActivity': 'No activity yet',
   'dashboard.noActivityDesc': 'Recent activity will appear here.',
   'dashboard.incomeTrend': 'Income, last 6 months',
-  'dashboard.trendHint': 'Tap a bar to see each month\'s income',
   'dashboard.ops': 'Ops',
   'dashboard.vs': 'vs',
   'dashboard.pointsShort': 'pp',
@@ -841,10 +818,6 @@ const en: Record<string, string> = {
   'notif.loadError': 'Could not load notifications',
   'notif.loadErrorDesc': 'Check your internet connection, then try again.',
   'onboarding.title': 'WiFi Pay quick guide',
-  'onboarding.nav.title': 'Navigation',
-  'onboarding.nav.desc': 'Use the navigation menu to open every feature. You can change the navigation mode in Settings.',
-  'onboarding.zone.title': 'Switch WiFi Zone',
-  'onboarding.zone.desc': 'Tap a zone tab in the header to switch the WiFi data zone.',
   'onboarding.entry.title': 'Record Payments',
   'onboarding.entry.desc': 'Open the Entry menu to record each customer\'s monthly WiFi payment.',
   'onboarding.next': 'Next',
@@ -857,7 +830,6 @@ const en: Record<string, string> = {
   'ops.nominalField': 'Amount (thousands of rupiah)',
   'ops.labelRequired': 'Description is required.',
   'ops.emptyTitle': 'No expenses yet',
-  'ops.emptyDesc': 'Start by adding an operational expense.',
   'ops.loadErrorTitle': 'Could not load operational data',
   'ops.loadErrorDesc': 'Check your internet connection, then try again.',
   'ops.itemAdded': 'Expense item added',
@@ -874,12 +846,6 @@ const en: Record<string, string> = {
   'settings.back': 'Back',
   'settings.langToastId': 'Bahasa: Indonesia',
   'settings.langToastEn': 'Language: English',
-  'settings.navModeDesc': 'Choose the navigation layout',
-  'settings.toastPosDesc': 'Choose where toast notifications appear',
-  'settings.themeDesc': 'Light, Dark, or Gold',
-  'settings.languageDesc': 'Indonesia or English',
-  'settings.pin.descActive': 'Active — the app is locked when opened',
-  'settings.pin.descInactive': 'Inactive — the app opens directly',
   'settings.autoLockToast': 'Auto-lock',
   'zona.prefix': 'Zone',
   'zona.renameTitle': 'Rename zone',
@@ -896,7 +862,6 @@ const en: Record<string, string> = {
   'settings.ip.replacePlaceholder': 'e.g. 10.90',
   'settings.periodType': 'Period type',
   'settings.pdfExcel': 'PDF / Excel',
-  'settings.shareNote': 'If your device cannot share files, the file is downloaded instead.',
 
   // ── REDESAIN T11 (append-only): error / 404 screens (previously literal text) ──
   'errorpage.title': 'Something went wrong',
@@ -972,7 +937,7 @@ const en: Record<string, string> = {
   'view.filter': 'Customize View',
   'view.filterAria': 'Choose which cards to show',
   'view.filterTitle': 'Customize View',
-  'view.filterSub': 'Choose which cards to show. Data is unchanged; cards are only hidden.',
+  'view.filterSub': 'Data is unchanged; cards are only hidden.',
   'view.showAll': 'Show all',
   'view.dash.stat': 'Summary numbers', 'view.dash.income': 'Income this month', 'view.dash.insight': 'Insight this month', 'view.dash.zones': 'Zone cards',
   'view.dash.unpaid': 'Unpaid', 'view.dash.arrears': 'Top arrears', 'view.dash.ops': 'Operations', 'view.dash.backup': 'Data backup',
@@ -995,10 +960,8 @@ const en: Record<string, string> = {
   'view.operasional.zones': 'Income per zone',
   'display.textSize': 'Text Size',
   'display.textNormal': 'Normal',
-  'display.textNormalDesc': 'Standard size (default)',
   'display.textLarge': 'Large',
-  'display.textLargeDesc': 'Larger text and buttons, easier for seniors and fewer mis-taps',
-  'settings.textSizeDesc': 'Adjust text and button size',
+  'display.textLargeDesc': 'Larger text and buttons',
   'ops.iconField': 'Icon',
   'ops.icon.auto': 'Auto', 'ops.icon.autoHint': 'Auto icon from name:',
   'ops.icon.electric': 'Electric', 'ops.icon.internet': 'Internet', 'ops.icon.maintenance': 'Maintenance', 'ops.icon.device': 'Device',
@@ -1089,9 +1052,10 @@ const en: Record<string, string> = {
   // K1/K2 Beranda (status dipisah; Belum bayar bulan ini vs Tunggakan)
   'dashboard.insightUnpaidMonth': 'Unpaid this month',
   'dashboard.arrearsCountLabel': 'customers in arrears',
-  'dashboard.arrearsNote': 'Same as the Arrears page. Includes inactive customers with older arrears.',
-  'dashboard.activeSummary': 'Active this month {active} customers · Inactive/not yet registered {na}',
-  'dashboard.ratioHint': 'Paid ÷ (Paid + Unpaid). Free not counted.',
+  'dashboard.arrearsNote': 'Includes inactive customers with arrears',
+  'dashboard.activeSummary': '{active} active customers · {na} inactive/not yet registered',
+  'dashboard.activeOnly': '{active} active customers',
+  'dashboard.ratioHint': 'Free not counted',
 };
 
 export default en;

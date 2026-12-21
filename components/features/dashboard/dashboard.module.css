@@ -12,7 +12,7 @@
 .head { display: flex; flex-direction: column; gap: var(--sp-h); }
 /* v11.11.0: sapaan dua baris (judul menurut waktu + satu baris konteks); boleh membungkus agar kalimat panjang tidak terpotong */
 .greet { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.greetTitle { font-size: var(--fs-display); line-height: 1.25; display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.greetTitle { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: 23px; letter-spacing: -.005em; line-height: 1.15; display: flex; align-items: flex-start; gap: var(--sp-2); min-width: 0; }
 .greetTitle > span { min-width: 0; overflow-wrap: anywhere; }
 .greetLine { color: var(--txt2); line-height: 1.45; }
 .period { display: flex; align-items: center; gap: var(--sp-2); }
@@ -43,8 +43,9 @@
 .bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .barOn i { opacity: 1; }
 .barDim i { opacity: .28; }
-/* baris keterangan batang terpilih / petunjuk ketuk (tinggi tetap agar kartu tidak melompat) */
+/* baris keterangan batang terpilih; kosong (tanpa petunjuk teks) = tidak memakan ruang */
 .trendRead { flex: 1 0 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 4px var(--sp-2); min-height: 28px; padding-top: var(--sp-2); border-top: 1px solid var(--border2); color: var(--txt2); }
+.trendRead:empty { min-height: 0; padding: 0; border: 0; }
 
 /* insight */
 .mini { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }

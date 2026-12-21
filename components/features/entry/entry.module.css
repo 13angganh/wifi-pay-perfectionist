@@ -1,7 +1,7 @@
 /* components/features/entry/entry.module.css — layar Entry (REDESAIN T7)
    Padanan kelas prototype T2: .lkb .fchips .mlist .bsheet .note + selector periode. Hanya token. */
 
-.page { display: flex; flex-direction: column; gap: var(--sp-h); }
+.page { display: flex; flex-direction: column; gap: 10px; }
 .rise { animation: enrise .5s var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 55ms); }
 @keyframes enrise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
@@ -16,14 +16,14 @@
 .period { flex: 1; min-width: 160px; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
 
 /* ringkasan periode (dipertahankan dari zip: sum-bar) */
-.sum { display: flex; align-items: center; gap: var(--sp-h); }
+.sum { display: flex; align-items: center; gap: var(--sp-h); padding-block: 12px; }
 .sumMain { flex: 1; min-width: 0; }
 .sumVal { font-size: var(--fs-display); font-weight: 600; display: block; }
 .sumCounts { display: flex; gap: 10px; font-size: var(--fs-caption); align-items: center; flex-shrink: 0; }
 .sumCounts span { display: inline-flex; align-items: center; gap: 4px; }
 
 /* potensi belum masuk */
-.pot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-h); border-color: color-mix(in srgb, var(--c-belum) 35%, var(--border)); }
+.pot { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-h); padding: 10px var(--sp-3); border-color: color-mix(in srgb, var(--c-belum) 35%, var(--border)); }
 
 .count { font-size: var(--fs-label); color: var(--txt4); }
 

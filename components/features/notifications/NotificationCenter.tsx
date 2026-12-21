@@ -101,7 +101,7 @@ export default function NotificationCenter() {
             <EmptyState size="sm" icon={Warning} title={t('notif.loadError')} description={t('notif.loadErrorDesc')}
               action={<Button variant="secondary" size="sm" onClick={() => { setNow(Date.now()); window.location.reload(); }}>{t('common.retry')}</Button>} />
           ) : items.length === 0 ? (
-            <EmptyState size="sm" icon={BellSlash} title={t('notif.empty')} description={t('notif.emptyDesc')} />
+            <EmptyState size="sm" icon={BellSlash} title={t('notif.empty')} />
           ) : (
             <>
               <div className={n.tools}>

@@ -49,7 +49,7 @@ describe('GlobalSearch — dialog (primitive Sheet)', () => {
     const onClose = open();
     const dlg = screen.getByRole('dialog', { name: 'Cari Pelanggan' });
     expect(dlg).toHaveAttribute('aria-modal', 'true');
-    expect(within(dlg).getByText('Ketik nama pelanggan untuk mencari di semua zona')).toBeInTheDocument();
+    expect(within(dlg).queryByText('Tidak ada hasil')).not.toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
     expect(onClose).toHaveBeenCalled();
   });
@@ -96,7 +96,7 @@ describe('GlobalSearch — pencarian lintas zona (zona kustom = KRS/SLK)', () =>
     await userEvent.click(screen.getByRole('button', { name: 'Hapus pencarian' }));
     expect(box()).toHaveValue('');
     expect(box()).toHaveFocus();
-    expect(screen.getByText('Ketik nama pelanggan untuk mencari di semua zona')).toBeInTheDocument();
+    expect(screen.queryByText(/Tidak ada pelanggan dengan nama/)).not.toBeInTheDocument();
   });
 
   it('ketuk hasil → zona aktif + Entry + kartu terbuka + tutup', async () => {

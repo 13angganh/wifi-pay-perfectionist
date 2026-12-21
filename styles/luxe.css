@@ -1,0 +1,96 @@
+/* ══════════════════════════════════════════════════════
+   styles/luxe.css — LAPISAN TAMPILAN "LUXE" (v11.12, Fase 1)
+   Dimuat TERAKHIR di globals.css. Hanya mengubah tampilan (tipografi, kartu, ikon, aksen);
+   struktur DOM, logika, data, dan ketiga tema (Gelap-navy bawaan / Terang / Emas) tidak berubah.
+   Hapus satu @import di globals.css untuk kembali ke tampilan sebelumnya.
+   Prefiks :root menjaga prioritas di atas aturan dasar (pola yang sama dengan blok "Desain V2" di ui.css).
+   ══════════════════════════════════════════════════════ */
+
+/* ── Tipografi: kalimat bukan monospace; judul lebih ringan; label tenang ── */
+:root .wp-t-micro { font-family: var(--font-sans), system-ui, sans-serif; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--txt3); letter-spacing: 0; }
+:root .wp-t-cap { color: var(--txt2); }
+:root .wp-t-label { letter-spacing: .1em; font-size: var(--fs-label); }
+:root .wp-t-head { font-weight: 650; }
+
+/* Nama merek — serif display (semua tema) */
+:root .hdr-brand b { font-family: var(--font-display), Georgia, serif; font-weight: 700; font-size: 21px; letter-spacing: .005em; line-height: 1; }
+:root .hdr-brand span { font-size: var(--fs-label); letter-spacing: .02em; }
+
+/* ── Kartu: satu garis halus (tanpa cincin ganda), bayangan lembut ── */
+:root .wp-card { box-shadow: var(--shadow-xs), var(--hl); border-radius: var(--r-lg); }
+:root .wp-card--elevated { box-shadow: var(--shadow-sm), var(--hl); }
+:root .wp-card--zone { box-shadow: var(--shadow-xs), var(--hl); }
+:root .wp-card--interactive:hover { box-shadow: var(--shadow-sm), var(--hl); }
+
+/* ── Ikon "tile": dari gradasi permen → chip lembut (warna status tetap, kontras terjaga) ── */
+:root .wp-tile { background: var(--accentdim); color: var(--accent); box-shadow: none; }
+:root .wp-tile--lunas { background: color-mix(in srgb, var(--c-lunas) 15%, transparent); color: var(--c-lunas); }
+:root .wp-tile--belum { background: color-mix(in srgb, var(--c-belum) 15%, transparent); color: var(--c-belum); }
+:root .wp-tile--blue, :root .wp-tile--free { background: color-mix(in srgb, var(--c-info) 16%, transparent); color: var(--c-info); }
+:root .wp-tile--warn, :root .wp-tile--orange { background: color-mix(in srgb, var(--c-warn) 16%, transparent); color: var(--c-warn); }
+:root .wp-tile--purple { background: rgba(139,92,246,.16); color: #A78BFA; }
+:root .wp-tile--teal { background: rgba(20,184,166,.16); color: #2DD4BF; }
+:root .wp-tile--slate { background: color-mix(in srgb, var(--txt) 9%, transparent); color: var(--txt2); }
+:root .wp-tile--night { background: color-mix(in srgb, var(--txt) 9%, transparent); color: var(--txt2); }
+:root .wp-tile--gold { background: color-mix(in srgb, var(--gold, #C9952A) 18%, transparent); color: var(--gold-bright, #E8B84B); }
+:root body.light .wp-tile--purple { color: #6D28D9; }
+:root body.light .wp-tile--teal { color: #0F766E; }
+:root body.light .wp-tile--warn, :root body.light .wp-tile--orange { color: #B45309; }
+/* Emas: ikon aksen/biru ikut emas supaya tema satu bahasa warna */
+:root body.gold .wp-tile--blue, :root body.gold .wp-tile--free { background: rgba(201,149,42,.16); color: var(--gold-bright); }
+
+/* ── Tema Emas: tab zona aktif + nama pelanggan tetap satu aksen (emas) ── */
+:root body.gold .zbtn[aria-pressed="true"] { background: var(--grad-a); color: var(--on-accent); font-weight: 700; }
+:root body.gold .hdr-av { background: linear-gradient(135deg,#3a2c12,#1c1508); border: 1px solid rgba(232,184,75,.55); color: var(--gold-bright); font-weight: 600; }
+:root body.gold .wp-t-label { color: var(--gold); }
+
+/* ── Header: lebih tenang ── */
+:root .zone-sw { background: var(--bg3); }
+:root .hdr-lock-status { background: transparent; border-color: transparent; padding: 0 2px; }
+
+/* ── Bottom nav: item aktif tegas tapi tenang ── */
+:root .nb.on { font-weight: 700; }
+:root body.gold .nb.on { color: var(--gold-bright); }
+
+/* ── Logo W: ukuran kecil = tanda tanpa kotak ── */
+:root .wp-logo--bare { border-radius: 0; filter: none; overflow: visible; }
+:root .wp-logo--bare img { object-fit: contain; }
+:root .wp-logo--s { width: 34px; height: 29px; align-self: center; }
+:root .wp-logo--m { width: 40px; height: 34px; align-self: center; }
+
+/* ══ FASE 2 ══ */
+/* Angka & penghitung: Inter tabular (bukan monospace); mono hanya untuk ID/IP */
+:root .wp-kpi__v { font-family: var(--font-sans), system-ui, sans-serif; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+:root .wp-sg button .wp-sg__c, :root .wp-fchip i, :root .wp-gh__cn { font-family: var(--font-sans), sans-serif; font-variant-numeric: tabular-nums; }
+:root .wp-gin--nm, :root .wp-nomw { font-family: var(--font-sans), sans-serif; font-variant-numeric: tabular-nums; }
+
+/* Header: lebih ramping + status kunci jadi teks kecil tanpa kotak */
+:root #header { padding: 8px var(--sp-3) 7px; gap: 6px; }
+:root #header .hdr-brand > div > span { display: none; }
+:root .hdr-lock-status { font-size: var(--fs-label); letter-spacing: .02em; }
+:root .hdr-lock-status svg { display: none; }
+
+/* Bottom nav: penanda aktif berupa garis emas/aksen di atas ikon */
+:root .nb { position: relative; }
+:root .nb.on::before { content: ''; position: absolute; top: 0; left: 28%; right: 28%; height: 2px; border-radius: 0 0 2px 2px; background: var(--accent); }
+
+/* Kartu daftar: jarak napas yang konsisten */
+:root .wp-card--p1 { padding: 12px 14px; }
+
+/* Nama merek serif tampil juga di HP sempit (versi sudah dipindah ke Info Aplikasi, jadi muat) */
+@media (max-width: 400px) { :root #header .hdr-brand > div { display: block; } }
+
+/* ══ FASE 3 ══ */
+/* Nama merek serif di semua tempat: Login, Splash, PIN, Sidebar, Info Aplikasi */
+:root .auth-title, :root .splash__name, :root .sb-app-name, :root .wp-brand { font-family: var(--font-display), Georgia, serif; font-weight: 700; letter-spacing: .005em; }
+:root .auth-title { font-size: 34px; line-height: 1.1; margin-top: var(--sp-h); }
+:root .splash__name { font-size: 36px; line-height: 1.1; }
+:root .sb-app-name { font-size: 22px; line-height: 1; }
+:root .wp-brand { font-size: 24px; }
+:root .auth-ver, :root .splash__ver { font-size: var(--fs-label); letter-spacing: .06em; }
+/* Kartu login: satu garis halus, selaras dengan kartu di dalam aplikasi */
+:root .auth-card { box-shadow: var(--shadow-sm), var(--hl); border-radius: var(--r-xl); }
+
+/* ── Fase 4: Pengaturan — ikon satu nada (aksen tema), bukan pelangi. Status tetap lewat lencana ── */
+:root .wp-settings-root .wp-tile { background: var(--accentdim); color: var(--accent); }
+:root .wp-settings-root .wp-tile--slate { background: color-mix(in srgb, var(--txt) 9%, transparent); color: var(--txt2); }

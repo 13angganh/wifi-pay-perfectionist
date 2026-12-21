@@ -36,7 +36,7 @@ export function BatchHint({
         </>
       )}
     >
-      <b>{monthLabel}</b> — {t('rekap.batchHint')}
+      <b>{monthLabel}</b>
     </HintBar>
   );
 }

@@ -14,6 +14,7 @@ const STATIC_ASSETS = [
   '/favicon.ico',
   '/apple-touch-icon.png',
   '/icon-192.png',
+  '/logo-mark.svg',
   '/icon-512.png',
   '/icon-192-maskable.png',
   '/icon-512-maskable.png',

@@ -7,7 +7,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { CreditCard, List, MapTrifold } from '@phosphor-icons/react';
+import { CreditCard } from '@phosphor-icons/react';
 import { useT } from '@/hooks/useT';
 import { Button } from '@/components/ui/Button';
 import { IconTile } from '@/components/ui/IconTile';
@@ -17,8 +17,6 @@ import type { AnyIcon } from '@/components/ui/icons';
 const STORAGE_KEY = 'wifipay_onboarding_done';
 
 const STEPS: { key: string; icon: AnyIcon; title: string; desc: string }[] = [
-  { key: 'hint_nav',   icon: List,       title: 'onboarding.nav.title',   desc: 'onboarding.nav.desc' },
-  { key: 'hint_zone',  icon: MapTrifold, title: 'onboarding.zone.title',  desc: 'onboarding.zone.desc' },
   { key: 'hint_entry', icon: CreditCard, title: 'onboarding.entry.title', desc: 'onboarding.entry.desc' },
 ];
 
@@ -62,7 +60,7 @@ export default function OnboardingHint({ forceShow }: Props) {
         <p className="wp-t-body" style={{ margin: 0 }}>{t(hint.desc)}</p>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--sp-h)' }}>
           <div style={{ display: 'flex', gap: 5 }} role="img" aria-label={`${step + 1}/${STEPS.length}`}>
-            {STEPS.map((s, i) => (
+            {STEPS.length > 1 && STEPS.map((s, i) => (
               <i key={s.key} style={{ width: i === step ? 16 : 5, height: 5, borderRadius: 'var(--r-full)', background: i === step ? 'var(--accent)' : 'var(--border)', transition: 'width var(--t-base)' }} />
             ))}
           </div>

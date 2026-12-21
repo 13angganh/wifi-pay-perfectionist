@@ -18,7 +18,7 @@
 .lbl { flex: 1 1 0; min-width: 0; }
 .nom { flex-shrink: 0; width: 112px; }
 .nom input { text-align: right; }
-.unit { color: var(--txt3); font-size: var(--fs-caption); font-family: var(--font-mono); }
+.unit { color: var(--txt3); font-size: var(--fs-caption); font-family: var(--font-sans), sans-serif; font-variant-numeric: tabular-nums; }
 
 /* menu titik tiga */
 .menu {
@@ -38,7 +38,7 @@
 .sumRow { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-h); min-height: 40px; border-bottom: 1px solid var(--border2); }
 .sumRow:last-of-type { border-bottom: 0; }
 .sumLbl { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--txt3); font-size: var(--fs-caption); }
-.sumVal { font-family: var(--font-mono); font-weight: var(--fw-strong); font-size: var(--fs-body); text-align: right; }
+.sumVal { font-family: var(--font-sans), sans-serif; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); font-size: var(--fs-body); text-align: right; }
 .gross { color: var(--c-lunas); }
 .expense { color: var(--c-belum); }
 /* v11.11.2: Pendapatan Bersih = BARIS DATAR di kartu yang sama (tanpa kotak/bingkai/radius/padding tambahan di dalam
@@ -46,7 +46,7 @@
 .net { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-h); min-height: 48px; }
 .netLbl { font-size: var(--fs-caption); font-weight: var(--fw-title); letter-spacing: .04em; color: var(--c-lunas); }
 .netNeg .netLbl, .netNeg .netVal { color: var(--c-belum); }
-.netVal { font-family: var(--font-mono); font-weight: var(--fw-title); font-size: var(--fs-heading); color: var(--c-lunas); }
+.netVal { font-family: var(--font-sans), sans-serif; font-variant-numeric: tabular-nums; font-weight: var(--fw-title); font-size: var(--fs-heading); color: var(--c-lunas); }
 
 /* sheet */
 .form { display: flex; flex-direction: column; gap: var(--sp-h); }

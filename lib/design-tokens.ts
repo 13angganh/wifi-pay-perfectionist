@@ -83,7 +83,7 @@ export const TEXT = {
   txt : '#FFFFFF',
   txt2: '#A1A8C1',
   txt3: '#6B7494',
-  txt4: '#4A5270',
+  txt4: '#636C8E',
   txt5: '#2D3452',
 } as const;
 
@@ -98,10 +98,10 @@ export const TEXT_LIGHT = {
 
 // ── Typography colors (gold) ─────────────────────────────
 export const TEXT_GOLD = {
-  txt : '#F5EAD6',
-  txt2: '#C4AA80',
-  txt3: '#8A7055',
-  txt4: '#5A4830',
+  txt : '#F6EBD4',
+  txt2: '#CDB790',
+  txt3: '#A8926F',
+  txt4: '#7A6748',
   txt5: '#2E2218',
 } as const;
 
@@ -168,7 +168,7 @@ export function chartTheme(darkMode: boolean, theme?: 'dark' | 'light' | 'gold')
   const surf = isGold ? SURFACE_GOLD : darkMode ? SURFACE : SURFACE_LIGHT;
   const text = isGold ? TEXT_GOLD    : darkMode ? TEXT    : TEXT_LIGHT;
   return {
-    // K5-4: pada Emas, kisi memakai nada emas (token border Emas) dan teks sumbu memakai txt2 — txt3 Emas (#8A7055)
+    // K5-4: pada Emas, kisi memakai nada emas (token border Emas) dan teks sumbu memakai txt2 — txt3 Emas lama (#8A7055)
     // hanya ±4,1:1 di atas kartu Emas (di bawah 4,5:1 untuk teks 10px); txt2 (#C4AA80) ±8,5:1. Terang/Gelap tidak berubah.
     gridColor    : isGold ? SURFACE_GOLD.border : darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.07)',
     tickColor    : isGold ? text.txt2 : text.txt3,

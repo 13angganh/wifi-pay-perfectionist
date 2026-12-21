@@ -99,7 +99,6 @@ export function WaCard({ d }: { d: VM }) {
           </Button>
         </div>
       </div>
-      <div className="wp-t-micro" style={{ marginTop: 8, textAlign: 'center' }}>{t('dashboard.periodNote')}</div>
     </Card>
   );
 }

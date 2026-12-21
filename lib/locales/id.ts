@@ -114,9 +114,6 @@ const id: Record<string, string> = {
   'settings.theme.light'     : 'Terang',
   'settings.theme.dark'      : 'Gelap',
   'settings.theme.gold'      : 'Emas',
-  'settings.theme.lightDesc' : 'Tampilan terang, cocok untuk siang hari',
-  'settings.theme.darkDesc'  : 'Tampilan gelap, nyaman untuk mata',
-  'settings.theme.goldDesc'  : 'Tampilan elegan dengan aksen emas premium',
   'settings.export'          : 'Ekspor & Impor Data',
   'settings.autoDate'        : 'Tanggal Otomatis',
   'settings.quickPay'        : 'Nominal Bayar Cepat',
@@ -199,7 +196,6 @@ const id: Record<string, string> = {
   'dashboard.waSummary'  : 'Ringkasan WA',
   'dashboard.sendWA'     : 'Kirim Ringkasan',
   'dashboard.inputPay'   : 'Input Bayar',
-  'dashboard.periodNote' : 'Periode sesuai pemilih di atas',
 
   // Common tambahan
   'common.members'    : 'pelanggan',
@@ -256,7 +252,6 @@ const id: Record<string, string> = {
   'members.updated'        : 'berhasil diperbarui!',
   'members.deleted'        : 'dihapus',
   'members.restored'       : 'berhasil dikembalikan!',
-  'members.emptyDesc'      : 'Tambahkan pelanggan baru di atas',
   'members.recycleBinEmpty': 'Tempat Sampah Kosong',
   'members.recycleBinDesc' : 'Tidak ada pelanggan yang dihapus',
   'members.saveChanges'    : 'Simpan Perubahan',
@@ -301,7 +296,7 @@ const id: Record<string, string> = {
 
   // Settings Auto-lock
   'settings.autoLock'           : 'KUNCI OTOMATIS PIN',
-  'settings.autoLockDesc'       : 'Kunci layar otomatis jika tidak ada aktivitas. Firebase tetap aktif.',
+  'settings.autoLockDesc'       : 'Kunci otomatis saat tidak aktif',
   'settings.timeout.never'      : 'Tidak pernah',
   'settings.timeout.5m'         : '5 menit',
   'settings.timeout.10m'        : '10 menit',
@@ -328,10 +323,9 @@ const id: Record<string, string> = {
   'settings.autoDate.noteManual' : 'Tanggal tidak otomatis terisi — berguna saat rekap telat.',
 
   // Settings Quick Pay
-  'settings.quickPayDesc'  : 'Nominal Bayar Cepat untuk pelanggan tanpa tarif khusus.',
+  'settings.quickPayDesc'  : 'Untuk pelanggan tanpa tarif khusus. Tarif per pelanggan: Pelanggan → Ubah.',
   'settings.quickPayLabel' : 'NOMINAL (×1000) — pisahkan dengan koma',
   'settings.quickPaySave'  : 'Simpan Nominal Bawaan',
-  'settings.quickPayNote'  : 'Tarif per pelanggan diatur di menu Pelanggan → Ubah → Tarif.',
 
   // Common deleted
   'common.deleted' : 'dihapus',
@@ -364,9 +358,7 @@ const id: Record<string, string> = {
 
   // Settings JSON Backup
   'settings.jsonBackup'          : 'Cadangan JSON',
-  'settings.jsonBackupDesc'      : 'Unduh langsung',
   'settings.importData'          : 'Impor Data',
-  'settings.importDataDesc'      : 'Dari berkas JSON',
   'settings.jsonBackupDone'      : 'Cadangan JSON diunduh',
 
   // Settings Share
@@ -444,10 +436,10 @@ const id: Record<string, string> = {
   'settings.ip.convertButton'    : 'Konversi IP',
   'settings.ip.convertYes'       : 'Konversi',
   'settings.ip.confirmNote'      : 'Hanya pelanggan di zona terpilih yang IP-nya mengandung nilai ini akan diubah.',
-  'settings.ip.note'             : 'Konversi mencari dan mengganti teks pada kolom IP/Tautan Router setiap pelanggan di zona terpilih. Bisa untuk oktet manapun atau bagian teks lain — tidak terbatas pada satu pola tertentu.',
+  'settings.ip.note'             : 'Cari dan ganti teks pada kolom IP/Tautan Router semua pelanggan di zona terpilih.',
   // v11.5.1: hint tarif default di Tunggakan — teks polos (BUKAN membercard.setTarifHint
   // yang mengandung HTML inline untuk dangerouslySetInnerHTML, tidak cocok dirender sebagai teks biasa)
-  'tunggakan.tarifDefaultHint'   : 'Tarif belum diatur, memakai tarif bawaan',
+  'tunggakan.tarifDefaultHint'   : 'tarif bawaan',
 
   // RekapView
   'rekap.dateLocked'             : 'Data terkunci!',
@@ -456,7 +448,6 @@ const id: Record<string, string> = {
   'rekap.dataLocked'             : 'Data terkunci',
   'rekap.allLocked'              : 'Semua pelanggan terkunci',
   'rekap.batchSuccess'           : 'pelanggan berhasil ditandai lunas',
-  'rekap.scrollHint'             : '← geser kanan untuk lihat semua bulan →',
   'rekap.deletePayment'          : 'Hapus pembayaran',
   'rekap.batchSelected'          : 'Pelanggan Dipilih',
   'rekap.page'                   : 'Halaman',
@@ -506,13 +497,11 @@ const id: Record<string, string> = {
   'grafik.proj': 'proyeksi',
   'grafik.noDataTitle': 'Belum Ada Data Grafik',
   'grafik.noDataDesc': 'Tambahkan pelanggan dan data pembayaran untuk melihat grafik statistik.',
-  'rekap.batchHint': 'ketuk sel untuk pilih/batal',
 
 
   // ─── Session 4 keys ───
   'globalsearch.placeholder': 'Cari nama pelanggan...',
   'globalsearch.title': 'Cari Pelanggan',
-  'globalsearch.hint': 'Ketik nama pelanggan untuk mencari di semua zona',
   'globalsearch.notFound': 'Tidak ada pelanggan dengan nama',
   'riwayat.monthsPaid': 'bulan lunas',
   'riwayat.noHistory': 'Belum ada riwayat pembayaran tahun',
@@ -584,7 +573,7 @@ const id: Record<string, string> = {
   'biometric.testBtn':            'Uji Biometrik',
   'biometric.reregisterBtn':      'Daftarkan Ulang',
   'biometric.disableBtn':         'Nonaktifkan Biometrik',
-  'biometric.privacyNote':        'Data biometrik tidak dikirim ke server — verifikasi terjadi langsung di perangkat Anda via API peramban standar (WebAuthn).',
+  'biometric.privacyNote':        'Data biometrik tidak dikirim ke server; verifikasi terjadi di perangkat Anda.',
 
   // v11.5.12: SettingsEmailSection — sebelumnya belum pernah di-i18n-kan sama sekali
   'emailSection.enterNew':        'Masukkan email baru',
@@ -595,7 +584,6 @@ const id: Record<string, string> = {
   'emailSection.currentLabel':    'Saat ini:',
   'emailSection.verifySentDesc':  'Email verifikasi terkirim. Periksa kotak masuk dan ketuk tautan untuk konfirmasi perubahan.',
   'emailSection.newEmailLabel':   'EMAIL BARU',
-  'emailSection.firebaseNote':    'Firebase akan mengirim email verifikasi ke alamat baru. Email lama tetap aktif sampai Anda mengetuk tautan konfirmasi di kotak masuk.',
   'emailSection.sending':         'Mengirim...',
   'emailSection.sendVerifyBtn':   'Kirim Email Verifikasi',
   'emailSection.forgotPassword':  'Lupa kata sandi? Kirim tautan atur ulang ke email aktif.',
@@ -620,7 +608,6 @@ const id: Record<string, string> = {
   // v11.5.12: Sisa temuan kecil dari audit menyeluruh
   'sidebar.accountAria':   'Buka pengaturan akun',
   'settings.nameSectionTitle': 'Nama Tampilan',
-  'settings.nameRowDesc': 'Dipakai di sapaan Beranda dan avatar',
   'nameSection.currentLabel': 'Saat ini:',
   'nameSection.notSet': 'Belum diatur',
   'nameSection.inputLabel': 'Nama yang ditampilkan',
@@ -681,7 +668,6 @@ const id: Record<string, string> = {
   'header.themeToast.gold': 'Mode Emas',
   'notif.title': 'Notifikasi',
   'notif.empty': 'Belum ada notifikasi',
-  'notif.emptyDesc': 'Aktivitas terbaru akan muncul di sini.',
   'nav.more': 'Lainnya',
   'nav.main': 'Navigasi utama',
   'nav.sidebarAria': 'Menu navigasi utama',
@@ -697,21 +683,13 @@ const id: Record<string, string> = {
   'login.resetSending': 'Mengirim...',
   'offline.title': 'Tidak Ada Akses Internet',
   'offline.desc': 'WiFi Pay memerlukan koneksi internet untuk mengakses data. Aktifkan WiFi atau paket data, lalu coba lagi.',
-  'offline.tipsTitle': 'YANG BISA DILAKUKAN',
-  'offline.tipWifi': 'Aktifkan WiFi atau paket data',
-  'offline.tipAirplane': 'Pastikan mode pesawat tidak aktif',
-  'offline.tipReload': 'Muat ulang setelah internet aktif',
   'offline.retry': 'Coba Lagi',
   'display.navMode': 'Mode Navigasi',
   'display.navBottom': 'Navigasi Bawah',
-  'display.navBottomDesc': 'Cepat dan nyaman untuk satu tangan di ponsel',
   'display.navSidebar': 'Bilah Samping',
-  'display.navSidebarDesc': 'Ringkas dan cocok untuk layar lebih besar',
   'display.toastPos': 'Posisi Notifikasi Singkat',
   'display.toastTop': 'Atas',
-  'display.toastTopDesc': 'Muncul di bawah bilah atas',
   'display.toastBottom': 'Bawah',
-  'display.toastBottomDesc': 'Muncul di atas navigasi bawah',
 
   // ── REDESAIN T7: Dashboard + Entry ──
   'dashboard.recentActivity': 'Aktivitas Terbaru',
@@ -720,7 +698,6 @@ const id: Record<string, string> = {
   'dashboard.noActivity': 'Belum ada aktivitas',
   'dashboard.noActivityDesc': 'Aktivitas terbaru akan muncul di sini.',
   'dashboard.incomeTrend': 'Pendapatan 6 bulan terakhir',
-  'dashboard.trendHint': 'Ketuk batang untuk melihat pendapatan tiap bulan',
   'dashboard.ops': 'Operasional',
   'dashboard.vs': 'vs',
   'dashboard.pointsShort': 'poin',
@@ -858,10 +835,6 @@ const id: Record<string, string> = {
   'notif.loadError': 'Gagal memuat notifikasi',
   'notif.loadErrorDesc': 'Periksa koneksi internet Anda, lalu coba lagi.',
   'onboarding.title': 'Panduan awal WiFi Pay',
-  'onboarding.nav.title': 'Navigasi',
-  'onboarding.nav.desc': 'Gunakan menu navigasi untuk membuka semua fitur aplikasi. Mode navigasi bisa diganti di Pengaturan.',
-  'onboarding.zone.title': 'Ganti Zona WiFi',
-  'onboarding.zone.desc': 'Ketuk tab zona di bilah atas untuk berpindah zona data WiFi.',
   'onboarding.entry.title': 'Catat Pembayaran',
   'onboarding.entry.desc': 'Buka menu Entri untuk mencatat pembayaran WiFi pelanggan per bulan.',
   'onboarding.next': 'Lanjut',
@@ -874,7 +847,6 @@ const id: Record<string, string> = {
   'ops.nominalField': 'Nominal (ribuan rupiah)',
   'ops.labelRequired': 'Keterangan wajib diisi.',
   'ops.emptyTitle': 'Belum ada data pengeluaran',
-  'ops.emptyDesc': 'Mulai dengan menambahkan pengeluaran operasional.',
   'ops.loadErrorTitle': 'Gagal memuat data operasional',
   'ops.loadErrorDesc': 'Periksa koneksi internet Anda, lalu coba lagi.',
   'ops.itemAdded': 'Item pengeluaran ditambahkan',
@@ -891,12 +863,6 @@ const id: Record<string, string> = {
   'settings.back': 'Kembali',
   'settings.langToastId': 'Bahasa: Indonesia',
   'settings.langToastEn': 'Language: English',
-  'settings.navModeDesc': 'Pilih tata letak navigasi',
-  'settings.toastPosDesc': 'Pilih posisi notifikasi singkat',
-  'settings.themeDesc': 'Terang, Gelap, atau Emas',
-  'settings.languageDesc': 'Indonesia atau English',
-  'settings.pin.descActive': 'Aktif — aplikasi terkunci saat dibuka',
-  'settings.pin.descInactive': 'Nonaktif — aplikasi langsung terbuka',
   'settings.autoLockToast': 'Kunci otomatis',
   'zona.prefix': 'Zona',
   'zona.renameTitle': 'Ganti nama zona',
@@ -913,7 +879,6 @@ const id: Record<string, string> = {
   'settings.ip.replacePlaceholder': 'contoh: 10.90',
   'settings.periodType': 'Jenis periode',
   'settings.pdfExcel': 'PDF / Excel',
-  'settings.shareNote': 'Bila perangkat tidak mendukung berbagi berkas, berkas akan diunduh.',
 
   // ── REDESAIN T11 (append-only): layar galat/404 (dulu teks literal) ──
   'errorpage.title': 'Terjadi Kesalahan',
@@ -989,7 +954,7 @@ const id: Record<string, string> = {
   'view.filter': 'Atur Tampilan',
   'view.filterAria': 'Atur kartu yang ditampilkan',
   'view.filterTitle': 'Atur Tampilan',
-  'view.filterSub': 'Pilih kartu yang ingin ditampilkan. Data tidak berubah, hanya disembunyikan.',
+  'view.filterSub': 'Data tidak berubah, hanya disembunyikan.',
   'view.showAll': 'Tampilkan semua',
   'view.dash.stat': 'Ringkasan angka', 'view.dash.income': 'Pendapatan bulan ini', 'view.dash.insight': 'Wawasan bulan ini', 'view.dash.zones': 'Kartu per zona',
   'view.dash.unpaid': 'Belum bayar', 'view.dash.arrears': 'Tunggakan terbanyak', 'view.dash.ops': 'Operasional', 'view.dash.backup': 'Cadangan data',
@@ -1012,10 +977,8 @@ const id: Record<string, string> = {
   'view.operasional.zones': 'Pendapatan per zona',
   'display.textSize': 'Ukuran Teks',
   'display.textNormal': 'Normal',
-  'display.textNormalDesc': 'Ukuran standar (bawaan)',
   'display.textLarge': 'Besar',
-  'display.textLargeDesc': 'Teks dan tombol lebih besar, nyaman untuk lansia dan mengurangi salah sentuh',
-  'settings.textSizeDesc': 'Atur besar teks dan tombol',
+  'display.textLargeDesc': 'Teks dan tombol lebih besar',
   'ops.iconField': 'Ikon',
   'ops.icon.auto': 'Otomatis', 'ops.icon.autoHint': 'Ikon otomatis dari nama:',
   'ops.icon.electric': 'Listrik', 'ops.icon.internet': 'Internet', 'ops.icon.maintenance': 'Perawatan', 'ops.icon.device': 'Perangkat',
@@ -1106,9 +1069,10 @@ const id: Record<string, string> = {
   // K1/K2 Beranda (status dipisah; Belum bayar bulan ini vs Tunggakan)
   'dashboard.insightUnpaidMonth': 'Belum bayar bulan ini',
   'dashboard.arrearsCountLabel': 'pelanggan menunggak',
-  'dashboard.arrearsNote': 'Sama dengan halaman Tunggakan. Termasuk pelanggan nonaktif yang masih punya tunggakan lama.',
-  'dashboard.activeSummary': 'Aktif bulan ini {active} pelanggan · Nonaktif/belum terdaftar {na}',
-  'dashboard.ratioHint': 'Lunas ÷ (Lunas + Belum). Gratis tidak dihitung.',
+  'dashboard.arrearsNote': 'Termasuk pelanggan nonaktif yang masih menunggak',
+  'dashboard.activeSummary': '{active} pelanggan aktif · {na} nonaktif/belum terdaftar',
+  'dashboard.activeOnly': '{active} pelanggan aktif',
+  'dashboard.ratioHint': 'Gratis tidak dihitung',
 };
 
 export default id;
